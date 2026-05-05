@@ -1,0 +1,21 @@
+{
+  "name": "BoarSemem公豬精液檢測系統",
+  "short_name": "BoarSemem",
+  "start_url": "./index.html?v=60",
+  "display": "standalone",
+  "background_color": "#f1f7f3",
+  "theme_color": "#17362a",
+  "description": "BoarSemem公豬精液檢測系統｜登入頁管理者顯示修正版",
+  "icons": [
+    {
+      "src": "./assets/logo-circle.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/logo-circle.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

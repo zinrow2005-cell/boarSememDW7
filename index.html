@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BoarSemem公豬精液檢測系統｜一鍵校正與欄位說明版</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#17362a">
+<style>
+:root{--green:#20a363;--blue:#3478f6;--purple:#7c4dff;--yellow:#f2a81f;--red:#e5534b;--dark:#17362a;--line:#dce9df;--muted:#66766e;--shadow:0 14px 35px rgba(24,65,46,.10)}*{box-sizing:border-box}body{margin:0;font-family:"Microsoft JhengHei","Noto Sans TC",Arial,sans-serif;background:linear-gradient(180deg,#f9fcf8,#f1f7f3);color:#1d2e25}button,input,select,textarea{font-family:inherit}.login{min-height:100vh;display:grid;place-items:center;padding:28px}.loginBox{width:min(1080px,100%);display:grid;grid-template-columns:1fr 440px;gap:18px}.hero{border-radius:34px;padding:32px;color:white;background:linear-gradient(135deg,#17362a,#20a363);box-shadow:var(--shadow);min-height:520px;display:flex;flex-direction:column;justify-content:space-between}.hero h1{font-size:40px;line-height:1.15;margin:12px 0}.hero p{font-size:17px;line-height:1.75}.panel,.card{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:var(--shadow)}.panel h2{margin:0 0 10px;font-size:28px}.muted{color:var(--muted)}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.roleBtn{border:1px solid var(--line);background:white;border-radius:18px;padding:14px;text-align:left;cursor:pointer}.roleBtn.active{background:#e7f8ef;border-color:#9eddb9;color:#08733d;font-weight:900}.roleBtn b{display:block;margin-bottom:4px}.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:900;color:#496359;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid #d8e7dd;border-radius:14px;background:white;padding:12px;font-size:15px}.field textarea{min-height:90px}.btn{border:0;border-radius:15px;padding:12px 16px;font-size:15px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 18px rgba(24,65,46,.08);margin:2px}.btn.primary{background:linear-gradient(135deg,#16884e,#22ae68);color:white}.btn.blue{background:#edf4ff;color:#1859c9;border:1px solid #cfe0ff}.btn.dark{background:#17362a;color:white}.btn.ghost{background:white;color:#234337;border:1px solid var(--line);box-shadow:none}.btn.red{background:#fff0ef;color:#a92e2a;border:1px solid #ffd0cc}.btn.full{width:100%}.pill{display:inline-flex;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:900;border:1px solid var(--line);background:white}.pill.green{background:#e7f8ef;color:#08733d;border-color:#bfe9cf}.pill.blue{background:#edf4ff;color:#1859c9;border-color:#cfe0ff}.pill.yellow{background:#fff5df;color:#875000;border-color:#ffe0a3}.pill.red{background:#fff0ee;color:#a92e2a;border-color:#ffc5c1}.notice{border-radius:18px;padding:14px 15px;background:#f1f8f4;border:1px solid #cfe8d8;color:#355646;line-height:1.7}.notice.red{background:#fff1ef;border-color:#ffc5c1;color:#7d2823}.notice.blue{background:#eef5ff;border-color:#cfe0ff;color:#234b8d}.app{display:none;min-height:100vh}.layout{display:grid;grid-template-columns:290px 1fr;min-height:100vh}.side{position:sticky;top:0;height:100vh;overflow:auto;padding:20px 16px;background:rgba(255,255,255,.9);border-right:1px solid #dce9df}.brand{background:linear-gradient(135deg,#163529,#287c52);color:white;border-radius:24px;padding:18px;margin-bottom:14px}.brand h1{font-size:20px;margin:6px 0}.navTitle{font-size:13px;font-weight:900;color:#4a6258;margin:15px 8px 8px}.navBtn{width:100%;border:0;background:transparent;color:#243c31;display:flex;align-items:center;gap:10px;border-radius:15px;padding:11px 12px;font-size:14px;cursor:pointer;text-align:left;margin:4px 0}.navBtn.active,.navBtn:hover{background:#dff3e8;color:#0b713d;font-weight:900}.main{padding:24px 28px 60px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}.top h2{font-size:30px;margin:0 0 7px}.actions{display:flex;gap:8px;flex-wrap:wrap}.grid{display:grid;gap:16px}.two{grid-template-columns:1.1fr .9fr}.cards3{grid-template-columns:repeat(3,minmax(0,1fr))}.cards4{grid-template-columns:repeat(4,minmax(0,1fr))}.page{display:none}.page.active{display:block}.bigStart{border-radius:30px;padding:30px;color:white;background:linear-gradient(135deg,#17362a,#20a363);box-shadow:var(--shadow);cursor:pointer;min-height:230px;display:flex;flex-direction:column;justify-content:space-between}.bigStart h3{font-size:34px;margin:10px 0}.stat .label{font-size:13px;font-weight:900;color:var(--muted)}.stat .num{font-size:32px;font-weight:950;margin-top:8px}.greenNum{color:var(--green)}.blueNum{color:var(--blue)}.purpleNum{color:var(--purple)}.yellowNum{color:var(--yellow)}video{width:100%;max-height:360px;background:#111;border-radius:18px;border:1px solid var(--line);display:none}canvas{background:white;border:1px solid var(--line);border-radius:18px;max-width:100%}.resultBadge{font-size:24px;font-weight:950;border-radius:18px;padding:16px;text-align:center;margin-bottom:12px}.resultBadge.pass{background:#e7f8ef;color:#08733d}.resultBadge.observe{background:#fff5df;color:#875000}.resultBadge.retest{background:#fff0ee;color:#a92e2a}.timeline{display:grid;gap:10px}.tlItem{display:flex;gap:12px;align-items:flex-start;background:#fbfefc;border:1px solid var(--line);border-radius:16px;padding:12px}.tlDot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#dff3e8;color:#0e6c3b;font-weight:950;flex:0 0 auto}.tlItem b{display:block}.report{margin-top:14px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,#fcfffd,#f7fbf8);padding:18px}.reportCore{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.coreCard{border:1px solid var(--line);border-radius:16px;background:#fff;padding:12px}.coreCard .value{font-size:30px;font-weight:950;margin-top:8px}.a4{background:#fff;border:1px solid #dce9df;border-radius:18px;padding:24px;margin-top:14px}.a4Top{display:flex;justify-content:space-between;border-bottom:3px solid #17362a;padding-bottom:12px;margin-bottom:14px}.a4Stamp{border:2px solid #17362a;border-radius:14px;padding:10px 14px;font-weight:950}.a4Grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.a4Cell,.sig{border:1px solid #dce9df;padding:8px}.sig{border:0;border-top:1.8px solid #17362a;text-align:center;margin-top:24px}.a4Table{width:100%;border-collapse:collapse;margin-top:10px}.a4Table th,.a4Table td{border:1px solid #dce9df;padding:8px;text-align:left}.toast{position:fixed;right:22px;bottom:22px;background:#17362a;color:white;border-radius:16px;padding:13px 15px;box-shadow:0 18px 50px rgba(0,0,0,.18);display:none;z-index:80;font-weight:900}.toast.active{display:block}
+#video{margin-top:8px;margin-bottom:8px}
+#canvas{display:none;margin-top:8px;margin-bottom:8px;max-height:260px}
+.detectButtonBar{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.dilutionPanel{border:2px solid #dce9df;border-radius:20px;background:#fff;padding:14px;margin:12px 0;box-shadow:0 8px 18px rgba(24,65,46,.06)}
+.dilutionPanel h4{margin:0 0 10px;font-size:18px}.dilutionGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dilutionCard{border:1px solid #dce9df;border-radius:16px;background:#fbfefc;padding:12px}.dilutionCard .label{font-size:12px;color:#66766e;font-weight:900;margin-bottom:6px}.dilutionCard .value{font-size:24px;font-weight:950;color:#17362a}.dilutionCard.pass .value{color:#20a363}.dilutionCard.fail .value{color:#e5534b}
+.formulaBox{font-size:13px;line-height:1.7;background:#f7fbf8;border:1px dashed #cfe8d8;border-radius:14px;padding:10px;margin-top:10px;color:#355646}
+@media(max-width:900px){.dilutionGrid{grid-template-columns:1fr}}
+
+.modeSplit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.modeCard{border:1px solid var(--line);border-radius:26px;background:#fff;padding:20px;box-shadow:var(--shadow);cursor:pointer;transition:.18s ease;min-height:210px}
+.modeCard:hover{transform:translateY(-2px)}
+.modeCard .modeIcon{font-size:42px;margin-bottom:10px}
+.modeCard h3{font-size:24px;margin:0 0 8px}
+.modeCard p{line-height:1.7;color:var(--muted)}
+.modeCard.simple{border-color:#cfe8d8;background:linear-gradient(180deg,#fff,#f5fbf7)}
+.modeCard.precision{border-color:#d5cdfc;background:linear-gradient(180deg,#fff,#f7f4ff)}
+.precisionPanel{border:2px solid #dce9df;border-radius:22px;background:#fff;padding:16px;margin:12px 0;box-shadow:0 8px 18px rgba(24,65,46,.06)}
+.precisionGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.precisionStep{border:1px solid #dce9df;border-radius:16px;background:#fbfefc;padding:12px;line-height:1.65}
+.precisionStep.active{background:#edf4ff;border-color:#bcd4ff}
+.precisionStep.done{background:#e7f8ef;border-color:#bfe9cf}
+.qualityGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.qualityCard{border:1px solid #dce9df;border-radius:16px;background:#fff;padding:12px}
+.qualityCard .label{font-size:12px;color:#66766e;font-weight:900}.qualityCard .value{font-size:22px;font-weight:950;margin-top:6px}
+
+.trustLight{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 12px;font-weight:950;border:1px solid #dce9df;background:#fff}
+.trustLight.green{background:#e7f8ef;color:#08733d;border-color:#bfe9cf}.trustLight.yellow{background:#fff5df;color:#875000;border-color:#ffe0a3}.trustLight.red{background:#fff0ee;color:#a92e2a;border-color:#ffc5c1}
+.calibrationBox{border:2px solid #d5cdfc;border-radius:22px;background:linear-gradient(180deg,#fff,#fbf9ff);padding:16px;margin:12px 0;box-shadow:0 8px 18px rgba(24,65,46,.06)}
+.calibrationResult{border:1px solid #d8cffc;background:#f8f5ff;border-radius:16px;padding:12px;line-height:1.7;margin-top:10px}
+.retakeList{margin:8px 0 0;padding-left:18px;line-height:1.75}
+@media(max-width:900px){.modeSplit,.precisionGrid,.qualityGrid{grid-template-columns:1fr}}
+
+
+.cloudPanel{border:2px solid #dce9df;border-radius:22px;background:#fff;padding:16px;margin:12px 0;box-shadow:0 8px 18px rgba(24,65,46,.06)}
+.cloudGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cloudCard{border:1px solid #dce9df;border-radius:16px;background:#fbfefc;padding:12px;line-height:1.65}
+.cloudCard .label{font-size:12px;color:#66766e;font-weight:900}.cloudCard .value{font-size:24px;font-weight:950;color:#17362a}
+.syncBadge{display:inline-flex;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:950}
+.syncBadge.ok{background:#e7f8ef;color:#08733d}.syncBadge.wait{background:#fff5df;color:#875000}.syncBadge.err{background:#fff0ee;color:#a92e2a}
+@media(max-width:900px){.cloudGrid{grid-template-columns:1fr}}
+
+
+.consentPanel{border:2px solid #ffe0a3;border-radius:22px;background:#fff8e9;padding:16px;margin:12px 0;line-height:1.75}
+.consentPanel.ok{background:#e7f8ef;border-color:#bfe9cf}
+.consentList{display:grid;gap:8px;margin:10px 0}
+.consentItem{display:flex;gap:8px;align-items:flex-start}
+.consentItem .check{font-weight:950;color:#17362a}
+.localOnlyBanner{border:1px solid #cfe8d8;background:#f1f8f4;border-radius:18px;padding:12px;line-height:1.7;margin:10px 0}
+.syncModeBadge{display:inline-flex;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:950;background:#edf4ff;color:#1859c9;border:1px solid #cfe0ff}
+
+
+.diffPanel{border:2px solid #dce9df;border-radius:24px;background:#fff;padding:18px;margin:14px 0;box-shadow:0 8px 18px rgba(24,65,46,.06)}
+.diffPanel h3,.diffPanel h4{margin:0 0 12px}
+.diffIntro{line-height:1.8;color:#355646;background:#f7fbf8;border:1px solid #cfe8d8;border-radius:18px;padding:14px;margin-bottom:12px}
+.diffTableWrap{overflow:auto;border-radius:18px;border:1px solid #dce9df;background:#fff}
+.diffTable{width:100%;border-collapse:collapse;min-width:920px}
+.diffTable th,.diffTable td{border:1px solid #e2eee6;padding:12px;vertical-align:top;text-align:left;line-height:1.65}
+.diffTable th{background:#f1f8f4;color:#17362a;font-weight:950}
+.diffTable .simpleCol{background:#fbfffc}
+.diffTable .precisionCol{background:#fbf9ff}
+.diffCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.diffCard{border:1px solid #dce9df;border-radius:18px;background:#fff;padding:14px;line-height:1.75}
+.diffCard.simple{background:#f5fbf7;border-color:#cfe8d8}
+.diffCard.precision{background:#f8f5ff;border-color:#d8cffc}
+.diffCard b{color:#17362a}
+.diffBadge{display:inline-flex;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:950;margin-bottom:8px}
+.diffBadge.simple{background:#e7f8ef;color:#08733d}
+.diffBadge.precision{background:#f1edff;color:#5936c7}
+@media(max-width:900px){.diffCards{grid-template-columns:1fr}}
+
+
+.accountPanel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.accountBox{border:1px solid #dce9df;border-radius:18px;background:#fff;padding:13px;line-height:1.65}
+.accountBox h3{font-size:17px;margin:0 0 8px}
+.accountHint{font-size:13px;line-height:1.7;background:#f7fbf8;border:1px dashed #cfe8d8;border-radius:14px;padding:10px;margin-top:10px;color:#355646}
+.userBadge{display:inline-flex;gap:6px;align-items:center;border-radius:999px;background:#edf4ff;color:#1859c9;border:1px solid #cfe0ff;padding:7px 10px;font-weight:950;font-size:12px}
+.guestWarn{background:#fff8e9;border:1px solid #ffe3a9;color:#6c4a10;border-radius:16px;padding:10px;margin-top:10px;line-height:1.7}
+@media(max-width:900px){.accountPanel{grid-template-columns:1fr}}
+
+
+.magPanel{border:2px solid #dce9df;border-radius:22px;background:#fff;padding:14px;margin:12px 0;box-shadow:0 8px 18px rgba(24,65,46,.06)}
+.magGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.magCard{border:1px solid #dce9df;border-radius:16px;background:#fbfefc;padding:12px;line-height:1.65}
+.magCard .label{font-size:12px;color:#66766e;font-weight:900}.magCard .value{font-size:22px;font-weight:950;color:#17362a;margin-top:4px}
+.roiHint{border:1px dashed #bcd4ff;background:#edf4ff;border-radius:16px;padding:12px;line-height:1.7;margin:10px 0;color:#234b8d}
+@media(max-width:900px){.magGrid{grid-template-columns:1fr}}
+
+.field .help{display:block;margin-top:6px;font-size:12px;line-height:1.55;color:#5d7168;background:#f6fbf8;border:1px solid #e0eee5;border-radius:12px;padding:7px 9px}.field .help b{color:#214b39}.resultHelp{display:block;margin-top:4px;font-size:12px;line-height:1.55;color:#5f7169}.explainBox{background:#fbfefc;border:1px solid #dce9df;border-radius:16px;padding:12px;margin-top:10px;line-height:1.7}.explainBox b{color:#17362a}.quickExplain{display:grid;gap:8px;margin:10px 0}.quickExplain .item{border:1px solid #dce9df;border-radius:14px;background:#fff;padding:10px}.quickExplain .item b{display:block;margin-bottom:3px;color:#17362a}.helpBadge{display:inline-flex;border-radius:999px;padding:3px 8px;background:#eef7f1;border:1px solid #cfe8d8;color:#25513e;font-size:12px;font-weight:900;margin-left:6px}
+@media print{@page{size:A4;margin:12mm}.login,.side,.top,#resultBox,#resultExplain,.btn,video,canvas,#progressWrap{display:none!important}.layout{display:block}.main{padding:0}.card{box-shadow:none;border:0;padding:0}.report{display:none}.a4{border:0;border-radius:0;margin:0;padding:0}}@media(max-width:1000px){.loginBox,.layout,.two,.cards3,.cards4,.reportCore,.a4Grid{grid-template-columns:1fr}.side{position:relative;height:auto}.main{padding:18px}.top{flex-direction:column}}
+
+/* PKG61 global brand header */
+.globalBrandHeader{
+  position:sticky;
+  top:0;
+  z-index:999;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid #dce9df;
+  box-shadow:0 8px 22px rgba(24,65,46,.06);
+  text-align:center;
+  padding:8px 12px 7px;
+  cursor:pointer;
+}
+.globalBrandHeader .brandCircle{
+  height:54px;
+  width:auto;
+  display:block;
+  margin:0 auto 3px;
+  object-fit:contain;
+  filter:contrast(1.05);
+}
+.globalBrandHeader .brandText{
+  height:26px;
+  max-width:min(360px,82vw);
+  width:auto;
+  display:block;
+  margin:0 auto;
+  object-fit:contain;
+}
+.globalBrandHeader .brandSystemName{
+  font-size:13px;
+  font-weight:950;
+  letter-spacing:.04em;
+  color:#17362a;
+  margin-top:3px;
+}
+body.hasBrandHeader .login{
+  padding-top:18px;
+}
+body.hasBrandHeader .main{
+  padding-top:18px;
+}
+.login .globalBrandHeader{display:none}
+@media(max-width:900px){
+  .globalBrandHeader{padding:7px 8px 6px}
+  .globalBrandHeader .brandCircle{height:42px}
+  .globalBrandHeader .brandText{height:20px}
+  .globalBrandHeader .brandSystemName{font-size:12px}
+}
+.field .help{display:block;margin-top:6px;font-size:12px;line-height:1.55;color:#5d7168;background:#f6fbf8;border:1px solid #e0eee5;border-radius:12px;padding:7px 9px}.field .help b{color:#214b39}.resultHelp{display:block;margin-top:4px;font-size:12px;line-height:1.55;color:#5f7169}.explainBox{background:#fbfefc;border:1px solid #dce9df;border-radius:16px;padding:12px;margin-top:10px;line-height:1.7}.explainBox b{color:#17362a}.quickExplain{display:grid;gap:8px;margin:10px 0}.quickExplain .item{border:1px solid #dce9df;border-radius:14px;background:#fff;padding:10px}.quickExplain .item b{display:block;margin-bottom:3px;color:#17362a}.helpBadge{display:inline-flex;border-radius:999px;padding:3px 8px;background:#eef7f1;border:1px solid #cfe8d8;color:#25513e;font-size:12px;font-weight:900;margin-left:6px}
+@media print{
+  .globalBrandHeader{display:none!important}
+}
+
+</style>
+</head>
+<body>
+<section id="login" class="login"><div class="loginBox"><div class="hero"><div><span class="pill green">PKG61 · REAL CLICK STABLE</span><h1>BoarSemem<br>公豬精液檢測系統</h1><p>這版重建登入核心，避免首頁按鈕沒有反應；保留 12 秒即時檢測、影片上傳、A4 報告單。</p></div><div><span class="pill green">登入穩定</span> <span class="pill blue">12秒即時</span> <span class="pill yellow">A4報告</span></div></div><div class="panel"><input id="fakeLoginUser" type="text" autocomplete="username" style="display:none"><input id="fakeLoginPass" type="password" autocomplete="current-password" style="display:none"><h2>系統登入</h2>
+      <p class="muted">可建立個人帳號保存自己的檢測紀錄；也可使用訪客模式，訪客資料為共用。</p>
+      <div class="roleTabs">
+        <button id="roleUserBtn" class="roleBtn active" type="button"><b>一般使用者</b><span>個人檢測資料獨立保存</span></button>
+        <button id="roleAdminBtn" class="roleBtn" type="button"><b>管理者登入端</b><span>管理者專用入口</span></button>
+      </div>
+      <div class="field"><label>帳號</label><input id="account" placeholder="輸入帳號" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+      <div class="field"><label>密碼</label><input id="password" type="password" placeholder="輸入密碼" autocomplete="new-password"></div>
+      <button id="loginBtn" class="btn primary full" type="button">登入系統</button>
+      <button id="guestLoginBtn" class="btn ghost full" type="button" style="margin-top:10px">訪客模式進入</button>
+      <div class="accountPanel">
+        <div class="accountBox">
+          <h3>建立新帳號</h3>
+          <div class="field"><label>新帳號</label><input id="newAccount" placeholder="例如 farm01" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+          <div class="field"><label>新密碼</label><input id="newPassword" type="password" placeholder="至少 4 碼" autocomplete="new-password"></div>
+          <button id="createAccountBtn" class="btn blue full" type="button">建立帳號並登入</button>
+        </div>
+        <div class="accountBox">
+          <h3>忘記密碼</h3>
+          <div class="field"><label>帳號</label><input id="forgotAccount" placeholder="輸入自建帳號" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+          <div class="field"><label>新密碼</label><input id="forgotNewPassword" type="password" placeholder="重新設定新密碼" autocomplete="new-password"></div>
+          <button id="forgotPasswordBtn" class="btn ghost full" type="button">重設本機帳號密碼</button>
+        </div>
+      </div>
+      <div class="accountHint">
+        
+        <b>自建帳號：</b>資料只保存在本機瀏覽器，每個帳號有自己的檢測紀錄、異常回報、待同步資料與設定。<br>
+        <b>訪客模式：</b>所有訪客共用同一份資料，不建議保存正式檢測資料。
+      </div>
+      <div id="loginMsg" class="notice red" style="display:none;margin-top:12px"></div></div></div></section>
+<section id="app" class="app">
+
+  <div id="globalBrandHeader" class="globalBrandHeader" title="返回系統首頁" onclick="goBrandHome()">
+    <img src="./assets/logo-circle.png" class="brandCircle" alt="Logo">
+    <img src="./assets/logo-text.jpg" class="brandText" alt="品牌字">
+    <div class="brandSystemName">BoarSemem 公豬精液檢測系統</div>
+  </div>
+<div class="layout"><aside class="side"><div class="brand"><div id="brandKicker">FIELD PORTAL</div><h1 id="brandTitle">現場作業入口</h1><p id="brandDesc">提供現場檢測所需功能。</p></div><button class="navBtn active" data-page="home">🏠 系統首頁</button><div id="nav"></div><div class="navTitle">系統操作</div><button class="navBtn" id="logoutBtn">🚪 登出系統</button></aside><main class="main"><div class="top"><div><h2 id="pageTitle">現場作業入口</h2><p id="pageSub" class="muted">以檢測為核心。</p></div><div class="actions"><button id="homeBtn" class="btn ghost">🏠 返回首頁</button><button id="exportReportTopBtn" class="btn blue">🧾 匯出A4報告</button><button id="backupTopBtn" class="btn dark">⬇ 匯出備份</button></div></div><section id="home" class="page active"></section><section id="detect" class="page"></section>
+    <section id="precision" class="page"></section><section id="records" class="page"></section><section id="guide" class="page"></section><section id="feedback" class="page"></section><section id="backup" class="page"></section>
+    <section id="cloudSync" class="page"></section>
+    <section id="cloudAdmin" class="page"></section><section id="admin" class="page"></section></main></div></section><div id="toast" class="toast"></div>
+<script>
+const MODEL={engine_name:'BoarSemem 現場檢測引擎',version:'PKG64',parameters:{brightness_min:42,brightness_max:215,contrast_min:14,motion_low:5.5,motion_high:18,density_low:22,density_high:240,debris_penalty_threshold:.24,confidence_good:.72,confidence_review:.52}};
+let ROLE='user',lastResult=null,mediaLoaded=false,currentMediaType=null,cameraStream=null,liveTimer=null,liveFrames=[],liveStart=0,mediaRecorder=null,recordedChunks=[],precisionResults=[],precisionStep=1;
+function $(id){return document.getElementById(id)}
+
+function activeEl(id){
+  const active=document.querySelector('.page.active');
+  if(active){
+    const found=active.querySelector('#'+id);
+    if(found) return found;
+  }
+  return $(id);
+}
+
+function pEl(id){return $('precision')?.querySelector('#'+id)||$(id)}
+function closeCameraPreview(){stopCamera();const v=$('video');const c=$('canvas');if(v){v.pause();v.srcObject=null;v.controls=true;}if(c)c.style.display='block';toast('相機已關閉')}
+function qualityScoreFromResult(r){
+  if(!r) return 0;
+  let score=70;
+  if(r.quality==='可用') score+=15; else score-=20;
+  score += Math.round((Number(r.confidence||0)-0.5)*30);
+  if((r.retestReasons||[]).length) score-=Math.min(25,(r.retestReasons||[]).length*8);
+  if(r.concentrationConfidence==='低') score-=8;
+  if(r.sampledFrames && r.sampledFrames>=10) score+=5;
+  return Math.round(clamp(score,0,100));
+}
+function trustGradeFromResult(r){
+  const score=qualityScoreFromResult(r);
+  const reasons=[];
+  if(!r) reasons.push('尚未完成檢測');
+  if(r && r.quality!=='可用') reasons.push('影像品質：'+(r.quality||'未明'));
+  if(r && (r.concentrationConfidence==='低')) reasons.push('濃度信心偏低，需用校正係數或計數板覆核');
+  if(r && String(r.magnificationStatus||'').includes('偏')) reasons.push(r.magnificationAdvice||'倍率不在建議範圍');
+  if(r && Number(r.sampledFrames||0)<10) reasons.push('取樣影格偏少，建議拍攝10秒以上');
+  if(r && (r.retestReasons||[]).length) reasons.push(...(r.retestReasons||[]));
+  let level='green', label='高可信', advice='可作為本次分裝與決策依據，但仍建議定期用計數板校正。';
+  if(score<55){level='red';label='低可信';advice='建議重新拍攝或更換視野後再檢測。'}
+  else if(score<75){level='yellow';label='可參考';advice='可作為現場參考，建議搭配第二視野或三視野平均。'}
+  return {score,level,label,advice,reasons:[...new Set(reasons)].slice(0,6)};
+}
+function trustLightHTML(r){
+  const g=trustGradeFromResult(r);
+  const icon=g.level==='green'?'🟢':(g.level==='yellow'?'🟡':'🔴');
+  const rs=g.reasons.length?'<ul class="retakeList">'+g.reasons.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'<div class="muted">目前沒有明顯重拍原因。</div>';
+  return `<div class="qualityGrid"><div class="qualityCard"><div class="label">可信度燈號</div><div class="trustLight ${g.level}">${icon} ${g.label}</div></div><div class="qualityCard"><div class="label">可信度評分</div><div class="value">${g.score} / 100</div></div><div class="qualityCard"><div class="label">建議</div><div style="font-weight:900;line-height:1.5;margin-top:6px">${g.advice}</div></div><div class="qualityCard"><div class="label">重拍/覆核原因</div>${rs}</div></div>`;
+}
+function savedCalibrationFactor(){return Number(localStorage.getItem(scopedKey('field_calibration_factor'))||0)||1}
+function applySavedCalibrationToInputs(){
+  const v=savedCalibrationFactor();
+  ['fieldCalibrationFactor','precisionConcFactor'].forEach(id=>{const el=activeEl(id)||pEl(id);if(el && (!el.value || Number(el.value)===1)) el.value=v;});
+}
+function calculateOneClickCalibration(){
+  const trueYi=Number(pEl('knownTrueConcYi')?.value||0);
+  const systemYi=Number(pEl('systemMeasuredConcYi')?.value||0) || round(((lastResult?.concentrationMillionML||0)/100),2);
+  const box=pEl('calibrationCalcResult');
+  if(!box) return;
+  if(trueYi<=0 || systemYi<=0){box.innerHTML='<div class="notice red"><b>無法計算：</b>請輸入「計數板真實濃度」與「系統目前算出的濃度」。</div>';return;}
+  const factor=round(trueYi/systemYi,2);
+  box.innerHTML=`<div class="calibrationResult"><b>建議場內校正係數：</b><span class="purpleNum" style="font-size:24px;font-weight:950"> ${factor}x</span><br>計算方式：${trueYi} ÷ ${systemYi} = ${factor}<br><span class="muted">之後同一手機、同一顯微鏡、同一倍率與同一拍攝方式，建議套用這個係數。</span></div>`;
+  const f=pEl('fieldCalibrationFactor'), pc=pEl('precisionConcFactor');
+  if(f) f.value=factor; if(pc) pc.value=factor;
+  localStorage.setItem(scopedKey('field_calibration_factor'), String(factor));
+  toast('已套用並保存場內校正係數 '+factor+'x');
+  renderDilutionEstimate(lastResult);
+}
+function fillSystemMeasuredFromLastResult(){
+  const el=pEl('systemMeasuredConcYi');
+  if(el && lastResult) el.value=round((lastResult.concentrationMillionML||0)/100,2);
+  else toast('尚未有檢測結果可帶入');
+}
+
+function q(rootId, id){
+  const root = $(rootId);
+  return root ? root.querySelector('#' + id) : $(id);
+}
+function bindScoped(rootId, id, fn){
+  const el = q(rootId, id);
+  if(el) el.addEventListener('click', fn);
+}
+
+function bind(id,fn){const e=$(id);if(e)e.addEventListener('click',fn)}function toast(m){const t=$('toast');t.textContent=m;t.classList.add('active');setTimeout(()=>t.classList.remove('active'),2200)}function showMsg(m){const e=$('loginMsg');e.textContent=m;e.style.display='block'}function safeJSON(v,d){try{return JSON.parse(v)||d}catch(e){return d}}function accountKey(){return CURRENT_IS_GUEST?'guest':CURRENT_ACCOUNT}
+function scopedKey(name){return 'boarsemem_'+accountKey()+'_'+name}
+function accounts(){return safeJSON(localStorage.getItem('boarsemem_accounts'),{})}
+function setAccounts(v){localStorage.setItem('boarsemem_accounts',JSON.stringify(v))}
+function isAdminAccount(a,p){return a==='diva1985'&&p==='123456789'}
+function records(){return safeJSON(localStorage.getItem(scopedKey('records')),[])}
+function setRecords(v){localStorage.setItem(scopedKey('records'),JSON.stringify(v))}
+function feedbacks(){return safeJSON(localStorage.getItem(scopedKey('feedbacks')),[])}
+function setFeedbacks(v){localStorage.setItem(scopedKey('feedbacks'),JSON.stringify(v))}function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function setRole(r){
+  ROLE=r;
+  const u=$('roleUserBtn'), a=$('roleAdminBtn');
+  if(u)u.classList.toggle('active',r==='user');
+  if(a)a.classList.toggle('active',r==='admin');
+  if($('account'))$('account').value='';
+  if($('password'))$('password').value='';
+}
+function enter(role, account='guest', display='訪客', isGuest=false){
+  ROLE=role;
+  CURRENT_ACCOUNT=account;
+  CURRENT_DISPLAY=display;
+  CURRENT_IS_GUEST=!!isGuest;
+  sessionStorage.setItem('boarsemem_current_account',CURRENT_ACCOUNT);
+  sessionStorage.setItem('boarsemem_current_role',ROLE);
+  $('login').style.display='none';
+  document.body.classList.add('hasBrandHeader');
+  $('app').style.display='block';
+  setup();
+}
+function login(){
+  const a=($('account')?.value||'').trim();
+  const p=($('password')?.value||'').trim();
+  if(isAdminAccount(a,p)){
+    enter('admin','admin_diva1985','管理者 diva1985',false);
+    return;
+  }
+  const acc=accounts();
+  if(acc[a] && acc[a].password===p){
+    enter('user',a,a,false);
+    return;
+  }
+  showMsg('帳號或密碼錯誤。若尚未建立帳號，請先建立新帳號；管理者帳號為 diva1985。');
+}
+function createAccount(){
+  const a=($('newAccount')?.value||'').trim();
+  const p=($('newPassword')?.value||'').trim();
+  if(!a || !p){showMsg('請輸入新帳號與新密碼。');return;}
+  if(a==='diva1985' || a==='guest' || a==='訪客'){showMsg('此帳號名稱保留，請換一個帳號。');return;}
+  if(p.length<4){showMsg('密碼至少 4 碼。');return;}
+  const acc=accounts();
+  if(acc[a]){showMsg('帳號已存在，請直接登入或使用忘記密碼。');return;}
+  acc[a]={password:p,createdAt:new Date().toISOString(),displayName:a};
+  setAccounts(acc);
+  enter('user',a,a,false);
+  toast('帳號已建立，已登入個人資料頁。');
+}
+function resetPassword(){
+  const a=($('forgotAccount')?.value||'').trim();
+  const p=($('forgotNewPassword')?.value||'').trim();
+  if(a==='diva1985'){showMsg('管理者密碼固定為預設密碼，不能在本機忘記密碼區重設。');return;}
+  if(!a || !p){showMsg('請輸入帳號與新密碼。');return;}
+  if(p.length<4){showMsg('新密碼至少 4 碼。');return;}
+  const acc=accounts();
+  if(!acc[a]){showMsg('找不到此本機帳號。');return;}
+  acc[a].password=p;
+  acc[a].resetAt=new Date().toISOString();
+  setAccounts(acc);
+  showMsg('密碼已重設，請使用新密碼登入。');
+}
+function guestLogin(){
+  enter('user','guest','訪客',true);
+}
+function emergencyLogin(){
+  guestLogin();
+}
+function logout(){
+  stopCamera();
+  $('app').style.display='none';
+  document.body.classList.remove('hasBrandHeader');
+  $('login').style.display='grid';
+}
+
+function goBrandHome(){
+  try{showPage('home')}catch(e){}
+}
+
+function setup(){$('brandTitle').textContent=ROLE==='user'?'現場作業入口':'管理控制台';$('brandKicker').textContent=ROLE==='user'?'FIELD PORTAL':'ADMIN CONSOLE';$('brandDesc').textContent=(CURRENT_IS_GUEST?'訪客共用資料':('目前帳號：'+CURRENT_DISPLAY))+'｜'+(ROLE==='user'?'提供現場檢測所需功能。':'提供管理與備份功能。');renderNav();showPage('home')}function renderNav(){if(ROLE==='user')$('nav').innerHTML='<div class="navTitle">主要作業</div><button class="navBtn" data-page="detect">⚡ 簡易檢測</button><button class="navBtn" data-page="precision">🎯 精準檢測</button><button class="navBtn" data-page="records">📄 檢測紀錄</button><button class="navBtn" data-page="guide">📘 操作說明</button><button class="navBtn" data-page="feedback">💬 異常回報</button><button class="navBtn" data-page="cloudSync">☁️ 雲端同步</button><button class="navBtn" data-page="cloudAdmin">🔐 雲端管理</button><button class="navBtn" data-page="backup">⬇️ 資料備份</button>';else $('nav').innerHTML='<div class="navTitle">管理功能</div><button class="navBtn" data-page="admin">📊 日常管理</button><button class="navBtn" data-page="detect">⚡ 簡易檢測</button><button class="navBtn" data-page="precision">🎯 精準檢測</button><button class="navBtn" data-page="records">📄 檢測紀錄</button><button class="navBtn" data-page="guide">📘 操作說明</button><button class="navBtn" data-page="cloudSync">☁️ 雲端同步</button><button class="navBtn" data-page="cloudAdmin">🔐 雲端管理</button><button class="navBtn" data-page="backup">⬇️ 資料備份</button>';document.querySelectorAll('.navBtn[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page))}function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.navBtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const m={home:['系統首頁','正式穩定入口。'],detect:['簡易檢測','手機直拍或檔案上傳，適合快速篩查與低成本日常檢查。'],precision:['精準檢測','設備校正、多視野平均、品質評分與校正係數，提升場內穩定性。'],records:['檢測紀錄','查詢本機檢測資料。'],guide:['操作說明','現場使用流程。'],feedback:['異常回報','記錄問題。'],backup:['資料備份','匯出與匯入。'],cloudSync:['雲端同步','取得使用者同意後，上傳檢測結果與影片供模型校正。'],cloudAdmin:['雲端管理','只有系統管理者可查看全部檢測資料、影片與模型校正資料集。'],admin:['日常管理','管理檢測與資料。']};$('pageTitle').textContent=m[id][0];$('pageSub').textContent=m[id][1];renderAll()}
+function card(icon,t,d,p){return `<div class="card" data-open="${p}" style="cursor:pointer"><h3>${icon} ${t}</h3><p class="muted">${d}</p></div>`}function renderHome(){if(ROLE==='user'){$('home').innerHTML=`<div class="userBadge">👤 目前登入：${CURRENT_DISPLAY}${CURRENT_IS_GUEST?'（訪客共用）':''}</div><div class="grid two" style="margin-top:12px"><div class="bigStart" id="startDetect"><div><div style="font-size:48px">🔬</div><h3>選擇檢測模式</h3><p>簡易檢測適合手機直拍或檔案上傳；精準檢測加入設備校正、多視野平均與品質評分。</p></div><span class="pill yellow">選擇模式</span></div><div class="grid"><div class="card stat"><div class="label">檢測引擎</div><div class="num greenNum">已內建</div><p class="muted">${MODEL.version}</p></div><div class="card stat"><div class="label">本機紀錄</div><div class="num blueNum">${records().length}</div><p class="muted">請定期備份</p></div></div></div>
+    
+    <div class="modeSplit">
+      <div class="modeCard simple" data-open="detect"><div class="modeIcon">⚡</div><h3>簡易檢測｜快速低成本</h3><p>手機直拍電子顯微鏡螢幕，或直接上傳影片/影像。適合日常快速篩查、現場立即估算瓶數與稀釋液量。</p><span class="pill green">手機直拍 / 檔案上傳</span></div>
+      <div class="modeCard precision" data-open="precision"><div class="modeIcon">🎯</div><h3>精準檢測｜校正與多視野</h3><p>加入顯微鏡倍率、手機/設備 Profile、濃度校正係數、三視野平均與品質評分，讓場內檢測更穩定。</p><span class="pill purple">設備校正 / 三視野平均</span></div>
+    </div>
+
+    
+    <div class="diffPanel">
+      <h3>簡易檢測與精準檢測差異說明</h3>
+      <div class="diffIntro">
+        BoarSemem 分成兩種使用方式：<b>簡易檢測</b>主打快速、低成本、資料只存在本機；
+        <b>精準檢測</b>主打設備校正、三視野平均與模型校正資料收集，需先取得使用者同意後才會上傳資料。
+      </div>
+      <div class="diffTableWrap">
+        <table class="diffTable">
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th>簡易檢測</th>
+              <th>精準檢測</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>適合情境</b></td>
+              <td class="simpleCol">日常快速篩查、臨時檢查、低成本現場使用。</td>
+              <td class="precisionCol">需要提高穩定性、建立場內標準、累積模型校正資料時使用。</td>
+            </tr>
+            <tr>
+              <td><b>操作方式</b></td>
+              <td class="simpleCol">手機直接對準電子顯微鏡螢幕做 12 秒即時檢測，或上傳影片 / 影像檔案。</td>
+              <td class="precisionCol">先設定設備 Profile 與濃度校正係數，再針對同一份精液連續做三個不同視野檢測，系統自動平均。</td>
+            </tr>
+            <tr>
+              <td><b>分析方法</b></td>
+              <td class="simpleCol">以單一視野或單一影片做影像品質、活動差異、密度、濃度與稀釋量估算。</td>
+              <td class="precisionCol">使用設備校正 + 三視野平均 + 品質評分，降低單一視野太稀、太密、氣泡、模糊或晃動造成的誤差。</td>
+            </tr>
+            <tr>
+              <td><b>設備需求</b></td>
+              <td class="simpleCol">手機 / 平板 / 電腦 + 電子顯微鏡螢幕即可使用。</td>
+              <td class="precisionCol">建議固定手機距離、固定顯微鏡倍率、固定取樣片或腔室高度，並盡量使用相同設備條件。</td>
+            </tr>
+            <tr>
+              <td><b>輸入資料</b></td>
+              <td class="simpleCol">主要輸入總精液量，其他由影像估算。</td>
+              <td class="precisionCol">除了總精液量，還會記錄顯微鏡倍率、腔室高度、濃度校正係數、每視野秒數與 FPS。</td>
+            </tr>
+            <tr>
+              <td><b>輸出結果</b></td>
+              <td class="simpleCol">濃度（億/ml）、總活動力、前進活動力、型態正常率、瓶數、稀釋後精液量、稀釋液量。</td>
+              <td class="precisionCol">除簡易檢測結果外，增加三視野平均、品質評分、設備 Profile、校正係數與同步狀態。</td>
+            </tr>
+            <tr>
+              <td><b>資料上傳</b></td>
+              <td class="simpleCol"><b>不上傳。</b>資料只存在使用者本機，不加入雲端待同步佇列。</td>
+              <td class="precisionCol"><b>需同意才上傳。</b>使用者勾選同意書後，精準檢測結果、三視野摘要與設備 Profile 才會加入待同步佇列。</td>
+            </tr>
+            <tr>
+              <td><b>精準度定位</b></td>
+              <td class="simpleCol">現場快速估算，適合篩查與分裝參考。</td>
+              <td class="precisionCol">比簡易檢測更穩定，適合場內比較與模型校正；正式準確性仍需人工 / CASA 對照資料驗證。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="diffCards">
+        <div class="diffCard simple">
+          <span class="diffBadge simple">簡易檢測</span>
+          <b>重點：</b>快速、低成本、免上傳。適合朋友或牧場現場先做基本篩查，不需把資料交給系統管理者。
+        </div>
+        <div class="diffCard precision">
+          <span class="diffBadge precision">精準檢測</span>
+          <b>重點：</b>校正、三視野平均、可改善模型。適合願意提供資料協助提升 BoarSemem 精準度的使用者。
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:18px" class="card">
+      <h3>檢測方法與系統訴求</h3>
+      <div class="notice">
+        <b>檢測方法：</b>系統透過手機相機或上傳影片擷取顯微影像，分析影像亮度、對比、活動差異、精蟲密度、前進活動趨勢與雜質風險；濃度改採「影像原始估算 × 場內校正係數 × 稀釋倍數」換算為真實濃度（億/ml），再估算總活動力、前進活動力、型態正常率、可分裝瓶數與稀釋液量。<br>
+        <b>操作方式：</b>輸入總精液量後，手機對準電子顯微鏡螢幕，按下「12秒即時檢測」即可完成初步分析；也可以上傳影片做完整影片分析。<br>
+        <b>核心訴求：</b>簡單操作、快速判讀、低成本導入，適合作為牧場現場日常公豬精液品質篩查與分裝估算工具。
+      </div>
+    </div>
+
+    <div style="margin-top:18px" class="grid cards4">${card('📄','檢測紀錄','查詢結果','records')}${card('📘','操作說明','標準流程','guide')}${card('💬','異常回報','回報問題','feedback')}${card('☁️','雲端同步','上傳資料供模型校正','cloudSync')}${card('⬇️','資料備份','匯出匯入','backup')}</div>`;bind('startDetect',()=>showPage('detect'));document.querySelectorAll('[data-open]').forEach(e=>e.onclick=()=>showPage(e.dataset.open))}else{$('home').innerHTML=`<div class="grid cards3">${card('📊','日常管理',records().length+' 筆檢測資料','admin')}${card('📄','檢測紀錄','查詢全部紀錄','records')}${card('⬇️','資料備份','匯出/匯入','backup')}</div>`}document.querySelectorAll('[data-open]').forEach(e=>e.onclick=()=>showPage(e.dataset.open))}
+function ensureReportDefaults(){if($('collectionDate')&&!$('collectionDate').value)$('collectionDate').value=today();if($('testDate')&&!$('testDate').value)$('testDate').value=today();if($('sampleId')&&!$('sampleId').value){const d=new Date();$('sampleId').value='SEM-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')}}
+function getTotalSemenVolume(){return Number(activeEl('volume')?.value||300)}
+function estimateMorphRate(r){if(!r)return 95;let rate=95;const risk=String(r.morphologyRisk||''),contam=String(r.contaminationRisk||'');if(risk.includes('高'))rate-=28;else if(risk.includes('中'))rate-=14;if(contam.includes('高'))rate-=10;else if(contam.includes('中'))rate-=5;if((r.confidence||0)<.52)rate-=8;if(String(r.quality||'').includes('過')||String(r.quality||'').includes('不足'))rate-=6;return Math.max(40,Math.min(98,Math.round(rate)))}
+
+function estimateSpermVisualProfile(frames){
+  if(!frames || !frames.length) return {spermSizePx:0,magnificationEstimate:'無法估算',magnificationFactor:1,densityCorrection:1,motilityScale:1,magnificationStatus:'無法判斷',magnificationAdvice:'請重新拍攝可辨識的顯微影像',roiQuality:'無影格',concentrationConfidence:'低'};
+  const fr=frames[Math.floor(frames.length/2)]||frames[0], w=fr.width||320, h=fr.height||180, d=fr.data;
+  let xs=[],ys=[],dark=0,bright=0,total=0;
+  const x0=Math.floor(w*.08),x1=Math.floor(w*.92),y0=Math.floor(h*.06),y1=Math.floor(h*.86);
+  for(let y=y0;y<y1;y+=2){for(let x=x0+1;x<x1;x+=2){const i=(y*w+x)*4,ip=(y*w+x-1)*4;const yy=(d[i]+d[i+1]+d[i+2])/3,yp=(d[ip]+d[ip+1]+d[ip+2])/3;total++;if(yy<55)dark++;if(yy>235)bright++;if(Math.abs(yy-yp)>34&&yy<210){xs.push(x);ys.push(y)}}}
+  let spermSizePx=0;
+  if(xs.length>12){xs.sort((a,b)=>a-b);ys.sort((a,b)=>a-b);const q=(arr,p)=>arr[Math.max(0,Math.min(arr.length-1,Math.floor(arr.length*p)))];const spreadX=q(xs,.75)-q(xs,.25),spreadY=q(ys,.75)-q(ys,.25);spermSizePx=Math.max(4,Math.min(80,Math.sqrt(Math.max(1,spreadX*spreadY/Math.max(1,xs.length/38)))));}
+  let magnificationEstimate='中倍率/一般視野（約 200–400x）',magnificationFactor=1,densityCorrection=1,motilityScale=1,magnificationStatus='倍率正常',magnificationAdvice='倍率正常，檢測可信度較高';
+  if(spermSizePx>=50){magnificationEstimate='高倍率/精蟲影像偏大（約 600–1000x）';magnificationFactor=2.45;densityCorrection=1;motilityScale=.72;magnificationStatus='倍率偏高';magnificationAdvice='目前為高倍率影像，濃度與活力可能被低估，建議改用約400x重新拍攝'}
+  else if(spermSizePx>=46){magnificationEstimate='中高倍率/精蟲影像較大（約 400–600x）';magnificationFactor=1.85;densityCorrection=1;motilityScale=.84;magnificationStatus='倍率略高';magnificationAdvice='倍率略高，濃度請以校正係數與稀釋倍數為主'}
+  else if(spermSizePx>=30){magnificationEstimate='中倍率/標準視野（約 400x）';magnificationFactor=1.18;densityCorrection=1;motilityScale=.95;magnificationStatus='倍率正常';magnificationAdvice='精蟲大小落在30–45px，倍率較適合簡易檢測'}
+  else if(spermSizePx>=25){magnificationEstimate='中低倍率/略寬視野（約 200–400x）';magnificationFactor=1;densityCorrection=1;motilityScale=1;magnificationStatus='倍率略低';magnificationAdvice='倍率略低，精蟲邊界可能較難辨識'}
+  else if(spermSizePx>0&&spermSizePx<25){magnificationEstimate='低倍率/寬視野（約 100–200x）';magnificationFactor=.82;densityCorrection=1;motilityScale=1.08;magnificationStatus='倍率偏低';magnificationAdvice='目前倍率過低，精蟲辨識可能不完整，建議改用約400x重新拍攝'}
+  const extreme=(dark+bright)/Math.max(1,total);
+  const roiQuality=extreme>.22?'畫面含黑邊/控制列或極端亮暗區，已降低干擾權重':'可用';
+  const concentrationConfidence=(spermSizePx>0&&extreme<.28)?'中':'低';
+  return {spermSizePx:round(spermSizePx,1),magnificationEstimate,magnificationFactor,densityCorrection,motilityScale,magnificationStatus,magnificationAdvice,roiQuality,concentrationConfidence};
+}
+function getDilutionFactor(){return Math.max(1,Number(activeEl('dilutionFactor')?.value||1))}
+function getFieldCalibrationFactor(){return Math.max(0.01,Number(activeEl('fieldCalibrationFactor')?.value||1))}
+function selectedConcentrationYi(r){
+  const mode=activeEl('concentrationMode')?.value || 'true';
+  const manual=Number(activeEl('manualConcentrationYi')?.value||0);
+  if(mode==='manual'&&manual>0)return {yi:manual,source:'人工輸入濃度'};
+  if(mode==='raw')return {yi:round(((r?.rawConcentrationMillionML||0)/100),2),source:'影像原始估算'};
+  return {yi:round(((r?.concentrationMillionML||0)/100),2),source:'校正後真實濃度'};
+}
+
+function calcDilutionEstimate(r){
+  const totalVolumeML=getTotalSemenVolume();
+  const conc=selectedConcentrationYi(r);
+  const concentrationYiPerML=Math.max(0,Number(conc.yi||0));
+  const motilityRate=Math.max(0,Math.min(100,Number(r?.motility??0)));
+  const morphologyRate=Math.max(0,Math.min(100,Number(r?.morphologyNormalRate??estimateMorphRate(r))));
+  const spermPerBottleYi=40,bottleVolumeML=80;
+  const bottlesRaw=concentrationYiPerML*totalVolumeML*(motilityRate/100)*(morphologyRate/100)/spermPerBottleYi;
+  const bottles=Math.max(0,Math.floor(bottlesRaw));
+  const dilutedVolumeML=bottles*bottleVolumeML;
+  const diluentVolumeML=Math.max(0,dilutedVolumeML-totalVolumeML);
+  return {totalVolumeML,concentrationYiPerML:round(concentrationYiPerML,2),concentrationSource:conc.source,motilityRate:round(motilityRate,1),morphologyRate:round(morphologyRate,1),spermPerBottleYi,bottleVolumeML,bottles,bottlesRaw:round(bottlesRaw,2),dilutedVolumeML,diluentVolumeML,concentrationPass:concentrationYiPerML>=2,motilityPass:motilityRate>=60,morphologyPass:morphologyRate>=70};
+}
+function renderDilutionEstimate(r){
+  const box=activeEl('dilutionEstimateBox');if(!box)return;
+  const cur=r||lastResult||null;
+  const d=calcDilutionEstimate(cur);
+  const mag=activeEl('magnificationBox');
+  if(mag){
+    mag.innerHTML=`<div class="magCard"><div class="label">倍率/視野推定</div><div class="value">${cur?.magnificationEstimate||'待檢測'}</div></div><div class="magCard"><div class="label">精蟲影像大小</div><div class="value">${cur?.spermSizePx||'-'} px</div></div><div class="magCard"><div class="label">濃度信心</div><div class="value">${cur?.concentrationConfidence||'待檢測'}</div></div><div class="magCard"><div class="label">倍率狀態</div><div class="value">${cur?.magnificationStatus||'待檢測'}</div></div><div class="magCard"><div class="label">活力校正係數</div><div class="value">${cur?.motilityScale||1}x</div></div><div class="magCard"><div class="label">ROI品質</div><div class="value" style="font-size:15px">${cur?.roiQuality||'待檢測'}</div></div><div class="magCard"><div class="label">影像原始估算</div><div class="value">${round((cur?.rawConcentrationMillionML||0)/100,2)} 億/ml</div></div><div class="magCard"><div class="label">稀釋×校正</div><div class="value">${cur?.dilutionFactor||getDilutionFactor()}x × ${cur?.fieldCalibrationFactor||getFieldCalibrationFactor()}</div></div>`;
+  }
+  box.innerHTML=`<h4>稀釋倍數與分裝即時估算</h4><div class="dilutionGrid"><div class="dilutionCard ${d.concentrationPass?'pass':'fail'}"><div class="label">濃度 / ${d.concentrationSource} / 標準 ≥ 2 億/ml</div><div class="value">${d.concentrationYiPerML} 億/ml</div></div><div class="dilutionCard ${d.motilityPass?'pass':'fail'}"><div class="label">活力 / 合格 ≥ 60%</div><div class="value">${d.motilityRate}%</div></div><div class="dilutionCard ${d.morphologyPass?'pass':'fail'}"><div class="label">型態正常率 / 合格 ≥ 70%</div><div class="value">${d.morphologyRate}%</div></div><div class="dilutionCard"><div class="label">總精液量</div><div class="value">${d.totalVolumeML} mL</div></div><div class="dilutionCard"><div class="label">可分裝瓶數</div><div class="value">${d.bottles} 瓶</div></div><div class="dilutionCard"><div class="label">稀釋後精液量</div><div class="value">${d.dilutedVolumeML} mL</div></div><div class="dilutionCard"><div class="label">需加稀釋液量</div><div class="value">${d.diluentVolumeML} mL</div></div><div class="dilutionCard"><div class="label">每瓶容量</div><div class="value">${d.bottleVolumeML} mL</div></div><div class="dilutionCard"><div class="label">每瓶精子數</div><div class="value">${d.spermPerBottleYi} 億</div></div></div><div class="formulaBox">濃度公式：影像原始估算 × 稀釋倍數 × 場內校正係數 = 校正後真實濃度（億/ml）。<br>分裝公式：真實濃度 × 總精液量 × 活力 × 型態正常率 ÷ 40億 = 瓶數。倍率只作為影像品質與活力校正參考，不再直接硬補濃度。</div>`;
+  return d;
+}
+function renderDetect(){$('detect').innerHTML=`<div class="grid two"><div class="card"><h3>⚡ 簡易檢測</h3><div class="localOnlyBanner"><b>本機模式：</b>簡易檢測只存在使用者自己的手機/平板/電腦，不會上傳給系統管理者，也不會加入雲端待同步佇列。</div><div class="localOnlyBanner"><b>簡易檢測定位：</b>本區適合快速篩查與低成本日常檢測。分析方法以單一視野或檔案為主；資料只存在本機，不會上傳。</div><div class="notice blue"><b>簡易檢測：</b>手機直拍電子顯微鏡螢幕，或上傳精蟲影片/影像。適合低成本快速篩查。檢測完成後相機會自動關閉，也可手動按「關閉相機」。</div><div class="field"><label>上傳精蟲影像或影片 <span class="helpBadge">必填</span></label><input id="fileInput" type="file" accept="image/*,video/*"><span class="help">請上傳顯微鏡下的精蟲影片或照片；影片建議 10–15 秒、畫面穩定、光線均勻，避免拍到播放器控制列或黑邊。</span></div><div class="grid cards3"><div class="field"><label>總精液量 mL</label><input id="volume" type="number" value="300"><span class="help">本次採精後的原液總量。系統會用它估算「可分裝瓶數」與「需要稀釋液量」。例：採精杯量到 300 mL 就填 300。</span></div><div class="field"><label>每瓶精子數</label><input value="40億 / 瓶" readonly><span class="help">每瓶預計放入的總精子數。此版固定以 40 億/瓶估算，供現場分裝參考。</span></div><div class="field"><label>每瓶容量</label><input value="80 mL" readonly><span class="help">每瓶分裝後的目標容量。系統會用 80 mL/瓶回推稀釋後總量。</span></div></div><div class="grid cards3"><div class="field"><label>場名</label><input id="farmName" value=""><span class="help">報告上顯示的牧場名稱，可填王泰山畜牧場或其他場名。</span></div><div class="field"><label>公豬編號/耳號</label><input id="boarId" placeholder="B-001"><span class="help">用來追蹤是哪一頭公豬的精液。例：B-001、杜洛克-03。</span></div><div class="field"><label>檢體編號</label><input id="sampleId"><span class="help">系統會自動產生，也可手動改成你現場的樣本編號，方便之後查紀錄。</span></div></div><div class="grid cards3"><div class="field"><label>採精日期</label><input id="collectionDate" type="date"><span class="help">實際採精的日期。</span></div><div class="field"><label>檢測日期</label><input id="testDate" type="date"><span class="help">實際執行檢測的日期，通常與採精日相同。</span></div><div class="field"><label>操作人員</label><input id="operator" placeholder="姓名"><span class="help">填入檢測人員姓名，方便報告簽核與追蹤。</span></div></div><div class="field"><label>備註</label><textarea id="note" placeholder="例如：光線偏暗、已稀釋1:10、疑似溫度偏低"></textarea><span class="help">可記錄現場狀況，例如稀釋比例、顯微鏡倍率、精液顏色、溫度、是否重拍。</span></div><div class="magPanel"><h4>濃度與倍率校正</h4>
+  <div class="roiHint"><b>PKG63 真實濃度校正版：</b>濃度不再只用倍率硬補正，而是用「影像原始估算 × 場內校正係數 × 稀釋倍數」換算。倍率判斷改用來提示影像是否適合檢測，並輔助活力校正。</div>
+  <div class="grid cards3">
+    <div class="field"><label>濃度使用方式</label><select id="concentrationMode"><option value="true" selected>校正後真實濃度</option><option value="raw">影像原始估算</option><option value="manual">人工輸入濃度</option></select><span class="help">建議選「校正後真實濃度」。若要比對模型原始值才選「影像原始估算」；已有計數板數據可選人工輸入。</span></div>
+    <div class="field"><label>稀釋倍數</label><select id="dilutionFactor"><option value="1">未稀釋 1x</option><option value="5">1:5</option><option value="10" selected>1:10</option><option value="20">1:20</option><option value="50">1:50</option></select><span class="help">檢測前如果有稀釋，必須選正確倍數，否則濃度會差很多。例：1份精液+9份稀釋液＝1:10。</span></div>
+    <div class="field"><label>場內校正係數</label><input id="fieldCalibrationFactor" type="number" step="0.1" value="1" title="用已知濃度樣本校正。例：標準2億/ml ÷ 系統原始0.2億/ml ÷ 稀釋10 = 1"></div>
+    <div class="field"><label>人工濃度 億/ml</label><input id="manualConcentrationYi" type="number" step="0.01" placeholder="例如 2.0"><span class="help">只有「濃度使用方式」選人工輸入時才使用。例：2.0 代表 2億/ml。</span></div>
+    <div class="field"><label>檢測區域</label><select id="roiMode"><option selected>自動排除黑邊/控制列</option><option>中央顯微區域優先</option></select></div>
+  </div>
+  <div id="magnificationBox" class="magGrid"></div>
+</div><div id="dilutionEstimateBox" class="dilutionPanel"></div><div id="progressWrap" class="notice blue" style="display:none"><b id="progressText">檢測中...</b></div><video id="video" controls muted playsinline></video><canvas id="canvas" width="720" height="260"></canvas><div class="detectButtonBar"><button id="runBtn" class="btn primary">執行完整檢測</button><button id="cameraBtn" class="btn blue">開啟相機預覽</button><button id="liveBtn" class="btn primary">12秒即時檢測</button><button id="stopLiveBtn" class="btn ghost">停止即時檢測</button><button id="closeCameraBtn" class="btn ghost">關閉相機</button><button id="saveBtn" class="btn ghost">保存結果</button></div></div><div class="card"><h3>檢測結果</h3><div id="badge" class="resultBadge observe">尚未檢測</div><div id="resultBox" class="timeline"></div><div id="reportBox"></div><div id="resultExplain"></div></div></div>`;ensureReportDefaults();bind('runBtn',runInference);bind('cameraBtn',startCamera);bind('liveBtn',startLive);bind('stopLiveBtn',stopLive);bind('closeCameraBtn',closeCameraPreview);bind('saveBtn',()=>saveResult(true));$('fileInput').onchange=loadMedia;$('volume').addEventListener('input',()=>renderDilutionEstimate(lastResult));['concentrationMode','manualConcentrationYi','dilutionFactor','fieldCalibrationFactor'].forEach(id=>{const el=activeEl(id);if(el){el.addEventListener('input',()=>renderDilutionEstimate(lastResult));el.addEventListener('change',()=>renderDilutionEstimate(lastResult));}});renderDilutionEstimate(lastResult);if(lastResult)renderResult(lastResult)}
+function loadMedia(e){const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);mediaLoaded=true;const v=$('video'),c=$('canvas'),ctx=c.getContext('2d');if(f.type.startsWith('video/')){currentMediaType='video';v.style.display='block';c.style.display='none';v.srcObject=null;v.src=url;v.controls=true;v.load();ctx.clearRect(0,0,c.width,c.height);toast('影片已載入')}else{currentMediaType='image';v.style.display='none';const img=new Image();img.onload=()=>{ctx.drawImage(img,0,0,c.width,c.height);c.style.display='block';toast('影像已載入')};img.src=url}}
+function showProgress(s,t){const w=activeEl('progressWrap'),l=activeEl('progressText');if(!w||!l)return;w.style.display=s?'block':'none';l.textContent=t||''}function frameFromVideo(v){const c=document.createElement('canvas');c.width=320;c.height=180;const ctx=c.getContext('2d');try{ctx.drawImage(v,0,0,c.width,c.height);return ctx.getImageData(0,0,c.width,c.height)}catch(e){return null}}function wait(ms){return new Promise(r=>setTimeout(r,ms))}function waitVideo(v){if(v.readyState>=2)return Promise.resolve();return new Promise(r=>{v.onloadeddata=r;setTimeout(r,1000)})}function seek(v,t){return new Promise(r=>{v.onseeked=r;v.currentTime=t;setTimeout(r,350)})}
+async function runInference(){
+  if(!mediaLoaded){
+    toast('請先上傳影像/影片或使用即時檢測');
+    return;
+  }
+  try{
+    showProgress(true,'檢測中...');
+    if(currentMediaType==='video'){
+      lastResult = await analyzeVideo($('video'),'簡易檢測｜上傳影片');
+    }else{
+      lastResult = analyzeCanvas($('canvas'),'簡易檢測｜上傳影像');
+    }
+    lastResult.syncScope='simple';
+    lastResult.syncAllowed=false;
+    renderResult(lastResult);
+    toast('檢測完成');
+  }catch(e){
+    console.error(e);
+    toast('檢測失敗');
+  }finally{
+    showProgress(false);
+  }
+}
+async function analyzeVideo(v,source){await waitVideo(v);const dur=Number.isFinite(v.duration)&&v.duration>0?v.duration:2.2;const fps=5,max=600,step=1/fps;let times=[];for(let t=0;t<=dur;t+=step)times.push(Math.min(t,Math.max(0,dur-.05)));if(times.length>max){let r=[];for(let i=0;i<max;i++)r.push(times[Math.round(i*(times.length-1)/(max-1))]);times=r}let frames=[];const old=v.currentTime;v.pause();for(let i=0;i<times.length;i++){await seek(v,times[i]);const fr=frameFromVideo(v);if(fr)frames.push(fr);if(i%10===0)showProgress(true,`影片分析：${Math.round((i+1)/times.length*100)}%（${i+1}/${times.length}格）`);await wait(0)}try{await seek(v,old)}catch(e){}let r=infer(frames,source);r.videoDurationSec=Math.round(dur*10)/10;r.sampledFrames=frames.length;r.analysisMode='完整影片分析｜5 fps';return r}function analyzeCanvas(c,source){return infer([c.getContext('2d').getImageData(0,0,c.width,c.height)],source)}
+async function startCamera(){try{if(cameraStream){toast('相機已開啟');return}cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});const v=$('video');const c=$('canvas');if(c)c.style.display='none';v.style.display='block';v.srcObject=cameraStream;v.controls=false;await v.play();toast('相機預覽已開啟')}catch(e){toast('相機開啟失敗，請用 HTTPS 並允許相機權限')}}function stopCamera(){if(liveTimer){clearInterval(liveTimer);liveTimer=null}if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}}async function startLive(){if(!cameraStream)await startCamera();const v=$('video');if(!v.srcObject){toast('請先開啟相機');return}liveFrames=[];liveStart=Date.now();showProgress(true,'12秒即時檢測中，請保持對準螢幕...');liveTimer=setInterval(()=>{const f=frameFromVideo(v);if(f)liveFrames.push(f);const left=Math.max(0,12-(Date.now()-liveStart)/1000);showProgress(true,`12秒即時檢測中：剩餘 ${left.toFixed(1)} 秒，已擷取 ${liveFrames.length} 格`);if(left<=0)finishLive(false)},200)}function stopLive(){finishLive(true)}function finishLive(manual){if(!liveTimer)return;clearInterval(liveTimer);liveTimer=null;lastResult=infer(liveFrames,'簡易檢測｜12秒即時檢測');lastResult.syncScope='simple';lastResult.syncAllowed=false;lastResult.videoDurationSec=Math.round((Date.now()-liveStart)/100)/10;lastResult.sampledFrames=liveFrames.length;lastResult.analysisMode=manual?'12秒即時檢測｜手動停止':'12秒即時檢測｜自動完成';renderResult(lastResult);saveResult(false);showProgress(false);closeCameraPreview();toast('即時檢測完成，相機已關閉')}
+function infer(frames,source){
+  if(!frames.length)return fail(source);
+  const visual=estimateSpermVisualProfile(frames);
+  let br=[],ct=[],den=[],deb=[];
+  for(const fr of frames){
+    const d=fr.data,w=fr.width||320,h=fr.height||180;
+    let sum=0,n=0;
+    const x0=Math.floor(w*.08),x1=Math.floor(w*.92),y0=Math.floor(h*.06),y1=Math.floor(h*.86);
+    for(let y=y0;y<y1;y++){for(let x=x0;x<x1;x++){const i=(y*w+x)*4;sum+=(d[i]+d[i+1]+d[i+2])/3;n++}}
+    const mean=sum/Math.max(1,n);let con=0,edge=0,dark=0,bright=0;
+    for(let y=y0;y<y1;y++){for(let x=x0+1;x<x1;x++){const i=(y*w+x)*4,ip=(y*w+x-1)*4;const yy=(d[i]+d[i+1]+d[i+2])/3,yp=(d[ip]+d[ip+1]+d[ip+2])/3;con+=Math.abs(yy-mean);if(yy<70)dark++;if(yy>230)bright++;if(Math.abs(yy-yp)>30)edge++}}
+    br.push(mean);ct.push(con/Math.max(1,n));den.push(edge/Math.max(1,n)*1000);deb.push((dark+bright)/Math.max(1,n));
+  }
+  let motion=0;if(frames.length>1){let dif=[];for(let f=1;f<frames.length;f++){const a=frames[f].data,b=frames[f-1].data;let s=0,n=0;for(let i=0;i<a.length;i+=96){s+=Math.abs(a[i]-b[i]);n++}dif.push(s/Math.max(1,n))}motion=avg(dif)}
+  const brightness=avg(br),contrast=avg(ct),density=avg(den),debris=avg(deb);
+  let quality='可用',reasons=[];
+  if(brightness<42){quality='過暗';reasons.push('影像過暗')}
+  if(brightness>215){quality='過亮';reasons.push('影像過亮')}
+  if(contrast<14){quality='對比不足';reasons.push('對比不足')}
+  if(debris>.32)reasons.push('畫面黑邊、控制列、氣泡或極端亮暗比例偏高');
+  if(visual.roiQuality.includes('黑邊'))reasons.push('已偵測到非顯微區域，濃度需人工覆核');
+  let mot=frames.length>1?clamp((motion-4.2)/(17-4.2)*82+12,0,96):0;
+  // 依精蟲影像大小推定倍率後校正活力：高倍率下同樣移動距離會被放大，若不校正會高估活動力；低倍率則容易低估。
+  mot=clamp(mot*(visual.motilityScale||1),0,96);
+  let prog=frames.length>1?clamp(mot*(0.58+Math.min(.24,contrast/150))-Math.max(0,debris-.18)*14,0,95):0;
+  const morph=estimateMorphRate({morphologyRisk:'低',contaminationRisk:debris>.25?'中':'低',confidence:.8,quality});
+  const baseConc=clamp((density*1.38)*(contrast/31),0,520);
+  const rawConc=round(baseConc,1);
+  const dilutionFactor=getDilutionFactor();
+  const fieldCalibrationFactor=getFieldCalibrationFactor();
+  const correctedConc=round(clamp(rawConc*dilutionFactor*fieldCalibrationFactor,0,5000),1);
+  const calibratedConcentrationYi=round(correctedConc/100,2);
+  const volume=Number(activeEl('volume')?.value||300);
+  const total=round(correctedConc*volume/1000,1);
+  const eff=round(total*prog/100,1);
+  const doseTarget=3,doses=Math.max(0,Math.floor(total/doseTarget)),finalML=doses*80,ext=Math.max(0,finalML-volume);
+  const vcl=round(clamp(motion*5.6*visual.magnificationFactor,0,240),1),vsl=round(clamp(vcl*(prog/100)*.82,0,vcl),1),vap=round((vcl+vsl)/2,1),lin=round(vcl?vsl/vcl*100:0,1),str=round(vap?vsl/vap*100:0,1);
+  let confidence=.9;if(quality!=='可用')confidence-=.24;if(debris>.25)confidence-=.16;if(visual.concentrationConfidence==='低')confidence-=.12;if(frames.length===1)confidence-=.14;confidence=clamp(confidence,.1,.96);
+  let decision='保存觀察',cls='observe';if(confidence<.52||quality!=='可用'){decision='建議重新檢測';cls='retest'}else if(mot>=60&&prog>=40&&calibratedConcentrationYi>=2&&morph>=70){decision='通過';cls='pass'}
+  return {time:new Date().toLocaleString('zh-TW'),source,engine:MODEL.engine_name,quality,brightness:round(brightness,1),contrast:round(contrast,1),motion:round(motion,1),motility:round(mot,1),progressive:round(prog,1),nonProgressive:round(Math.max(0,mot-prog),1),immotile:round(Math.max(0,100-mot),1),concentrationIndex:round(density,1),rawConcentrationMillionML:rawConc,concentrationMillionML:correctedConc,calibratedConcentrationYi,totalSpermBillion:total,progressiveSpermBillion:eff,estimatedDoses:doses,suggestedFinalVolumeML:finalML,suggestedExtenderML:ext,vcl,vsl,vap,lin,str,vigorIndex:round(clamp(mot*.45+prog*.4+lin*.15,0,100),1),morphologyRisk:'型態風險估算，建議搭配人工覆核',contaminationRisk:debris>.25?'中：畫面干擾偏高':'低',morphologyNormalRate:morph,debrisRatio:round(debris*100,1),confidence:round(confidence,2),retestReasons:reasons,decision,cls,magnificationEstimate:visual.magnificationEstimate,spermSizePx:visual.spermSizePx,magnificationFactor:visual.magnificationFactor,densityCorrection:visual.densityCorrection,dilutionFactor,fieldCalibrationFactor,motilityScale:visual.motilityScale,magnificationStatus:visual.magnificationStatus,magnificationAdvice:visual.magnificationAdvice,roiQuality:visual.roiQuality,concentrationConfidence:visual.concentrationConfidence,qualityScore:qualityScoreFromResult({quality,confidence:round(confidence,2),retestReasons:reasons,concentrationConfidence:visual.concentrationConfidence,sampledFrames:frames.length})};
+}
+function fail(source){return {time:new Date().toLocaleString('zh-TW'),source,engine:MODEL.engine_name,quality:'無法擷取影格',motility:0,progressive:0,nonProgressive:0,immotile:100,concentrationMillionML:0,totalSpermBillion:0,progressiveSpermBillion:0,estimatedDoses:0,suggestedFinalVolumeML:0,suggestedExtenderML:0,vcl:0,vsl:0,vap:0,lin:0,str:0,vigorIndex:0,morphologyRisk:'無法估計',contaminationRisk:'無法估計',confidence:.12,retestReasons:['影格擷取失敗'],decision:'建議重新檢測',cls:'retest'}}
+
+function currentResultTarget(id){
+  if($('precision') && $('precision').classList.contains('active')){
+    const map={
+      badge:'precisionBadge',
+      resultBox:'precisionResultBox',
+      qualityBox:'precisionQualityBox',
+      reportBox:'precisionReportBox',
+      resultExplain:'precisionResultExplain'
+    };
+    return pEl(map[id]||id);
+  }
+  return $(id);
+}
+
+
+
+function concentrationYiText(r){
+  return round(((r?.concentrationMillionML||0)/100),2)+' 億/ml';
+}
+
+function simpleAnalysisExplanation(r){
+  if(!r) return '';
+  const d=calcDilutionEstimate(r);
+  const lines=[];
+  const concStatus=d.concentrationPass?'達到標準':'低於標準';
+  const motStatus=d.motilityPass?'達到標準':'低於標準';
+  const morphStatus=d.morphologyPass?'達到標準':'低於標準';
+  lines.push(`濃度：${d.concentrationYiPerML} 億/ml，${concStatus}（標準 ≥ 2 億/ml）。`);
+  lines.push(`活力：${d.motilityRate}%，${motStatus}（標準 ≥ 60%）。`);
+  lines.push(`型態正常率：${d.morphologyRate}%，${morphStatus}（標準 ≥ 70%）。`);
+  lines.push(`依目前公式估算可分裝 ${d.bottles} 瓶，需加稀釋液 ${d.diluentVolumeML} mL。`);
+  if(r.concentrationConfidence==='低'){
+    lines.push('濃度信心偏低，可能受到黑邊、播放器控制列、模糊、稀釋倍數未設定或場內校正係數未建立影響；建議確認稀釋倍數、使用已知濃度樣本建立校正係數，或改用精準檢測三視野平均。');
+  }else if(r.magnificationEstimate){
+    lines.push(`系統推定目前影像為「${r.magnificationEstimate}」。濃度已改用稀釋倍數與場內校正係數換算；倍率主要用於判斷影像可信度與活力校正。${r.magnificationAdvice?' '+r.magnificationAdvice:''}`);
+  }
+  if((r.retestReasons||[]).length){
+    lines.push('重測提醒：'+r.retestReasons.join('；'));
+  }
+  return `<div class="reportSection"><h4>簡易檢測分析說明</h4><div class="notice">${lines.join('<br>')}</div></div>`;
+}
+
+function renderResult(r){const dilution=calcDilutionEstimate(r);r.dilutionEstimate=dilution;renderDilutionEstimate(r);currentResultTarget('badge').className='resultBadge '+(r.cls||'observe');currentResultTarget('badge').textContent=r.decision;currentResultTarget('resultBox').innerHTML=`<div class="grid cards3"><div class="card stat"><div class="label">總活動力</div><div class="num greenNum">${r.motility}%</div><span class="resultHelp">代表有移動的精蟲比例；一般越高越好。</span></div><div class="card stat"><div class="label">前進活動力</div><div class="num blueNum">${r.progressive}%</div><span class="resultHelp">代表真正往前游的比例，比分散抖動更重要。</span></div><div class="card stat"><div class="label">濃度估算</div><div class="num purpleNum">${concentrationYiText(r)}</div><p class="muted">單位：億/ml</p><span class="resultHelp">校正後真實濃度＝影像原始估算 × 稀釋倍數 × 場內校正係數。</span></div></div>`+rows([['分析模式',r.analysisMode||'-','🎞️'],['影片/即時長度',r.videoDurationSec?r.videoDurationSec+' 秒':'-','⏱️'],['影像品質',r.quality,'🎥'],['建議可製作劑量',r.estimatedDoses+' 劑','🧴'],['可分裝瓶數',dilution.bottles+' 瓶','🧴'],['稀釋後精液量',dilution.dilutedVolumeML+' mL','🧪'],['稀釋液量',dilution.diluentVolumeML+' mL','💧'],['型態正常率',dilution.morphologyRate+'%','🔎'],['精蟲影像大小',`${r.spermSizePx||'-'} px`,'🔬'],['顯微鏡倍率推定',r.magnificationEstimate||'未估算','🔍'],['影像原始估算',`${round((r.rawConcentrationMillionML||0)/100,2)} 億/ml`,'🧪'],['校正後真實濃度',`${round((r.concentrationMillionML||0)/100,2)} 億/ml`,'🧮'],['稀釋倍數',`${r.dilutionFactor||1}x`,'💧'],['場內校正係數',`${r.fieldCalibrationFactor||1}x`,'📏'],['倍率狀態',r.magnificationStatus||'-','🚦'],['倍率建議',r.magnificationAdvice||'-','💡'],['活力校正係數',`${r.motilityScale||1}x`,'🏃'],['ROI品質',r.roiQuality||'未估算','🎯'],['VCL/VSL/VAP',`${r.vcl}/${r.vsl}/${r.vap} μm/s`,'📐'],['重測原因',(r.retestReasons||[]).join('；')||'無','🔁'],['信心',r.confidence,'✅']]);if(currentResultTarget('qualityBox')){currentResultTarget('qualityBox').innerHTML=trustLightHTML(r)+`<div class="qualityGrid"><div class="qualityCard"><div class="label">校正係數</div><div class="value">${r.fieldCalibrationFactor||r.precisionCalibrationFactor||1}</div></div><div class="qualityCard"><div class="label">分析影格數</div><div class="value">${r.sampledFrames||0}</div></div><div class="qualityCard"><div class="label">檢測模式</div><div class="value" style="font-size:15px">${r.analysisMode||'-'}</div></div><div class="qualityCard"><div class="label">濃度信心</div><div class="value" style="font-size:18px">${r.concentrationConfidence||'-'}</div></div></div>`;}currentResultTarget('reportBox').innerHTML=buildA4(r)+buildReport(r);currentResultTarget('resultExplain').innerHTML=simpleAnalysisExplanation(r)+'<h3>重點解說</h3><div class="grid two"><div class="notice"><b>總活動力：</b>有活動的精蟲比例。</div><div class="notice"><b>前進活動力：</b>真正向前移動的精蟲比例，配種評估更重要。</div><div class="notice"><b>濃度：</b>統一以「億/ml」顯示，簡易檢測採用影像原始估算 × 稀釋倍數 × 場內校正係數。</div><div class="notice"><b>倍率判讀：</b>系統會列出精蟲影像大小、推定倍率、倍率狀態與重拍建議；倍率主要用於可信度與活力校正。</div></div>'}function explainRowLabel(label){const m={'分析模式':'這次是即時、上傳影片、上傳影像或精準三視野平均。','影片/即時長度':'實際分析的影片秒數，秒數太短結果較容易不穩。','影像品質':'系統對光線、對焦、黑邊與畫面穩定度的綜合判斷。','建議可製作劑量':'依濃度與每瓶目標精子數估算可配出的劑量。','可分裝瓶數':'以每瓶80 mL估算可裝幾瓶。','稀釋後精液量':'原液加稀釋液後的總容量。','稀釋液量':'需要加入的稀釋液體積；若為0或負數代表濃度/總量設定需覆核。','型態正常率':'影像推估的正常型態比例，只作快速參考。','精蟲影像大小':'系統估算畫面中精蟲大小，會用來推定倍率是否合適。','顯微鏡倍率推定':'依精蟲在畫面中的大小推測倍率，主要用於可信度與重拍建議。','影像原始估算':'尚未乘稀釋倍數與校正係數前的影像估算值。','校正後真實濃度':'已套用稀釋倍數與場內校正係數後的主要判讀濃度。','稀釋倍數':'檢測前有稀釋時要乘回去；填錯會讓濃度差很多。','場內校正係數':'用計數板或標準值校正系統後得到的倍率。','倍率狀態':'判斷目前視野倍率是否適合檢測。','倍率建議':'若倍率或畫面不佳，這裡會提示重拍方向。','活力校正係數':'依倍率對移動速度判讀做的參考修正。','ROI品質':'系統判斷有效顯微鏡區域是否乾淨、是否有黑邊/遮蔽。','VCL/VSL/VAP':'精蟲移動速度指標，作為活力輔助參考。','重測原因':'列出需要重拍、覆核或校正的原因。','信心':'系統對本次結果的整體把握程度。'};return m[label]||''}function rows(a){return '<div class="timeline">'+a.map(x=>`<div class="tlItem"><div class="tlDot">${x[2]}</div><div><b>${x[0]}</b><span class="muted">${x[1]}</span>${explainRowLabel(x[0])?`<span class="resultHelp">${explainRowLabel(x[0])}</span>`:''}</div></div>`).join('')+'</div>'}
+function meta(){return {farm:activeEl('farmName')?.value||'',boar:activeEl('boarId')?.value||'未填寫',sample:activeEl('sampleId')?.value||'未填寫',col:activeEl('collectionDate')?.value||today(),test:activeEl('testDate')?.value||today(),op:activeEl('operator')?.value||'未填寫',note:activeEl('note')?.value||''}}function rec(r){return r.cls==='pass'?'本次檢測整體條件良好，可依場內標準流程評估分裝。':r.cls==='retest'?'建議重新取樣或調整拍攝條件後再檢測。':'建議保存觀察，必要時追加檢測。'}function buildA4(r){const m=meta();return `<div class="a4"><div class="a4Top"><div><h2>豬精液智慧檢測報告單</h2><p class="muted">${m.farm}｜自動分析結果，請搭配人工覆核。</p></div><div class="a4Stamp">${r.decision}</div></div><div class="a4Grid"><div class="a4Cell"><b>場名</b><br>${m.farm}</div><div class="a4Cell"><b>公豬編號/耳號</b><br>${m.boar}</div><div class="a4Cell"><b>檢體編號</b><br>${m.sample}</div><div class="a4Cell"><b>採精日期</b><br>${m.col}</div><div class="a4Cell"><b>檢測日期</b><br>${m.test}</div><div class="a4Cell"><b>操作人員</b><br>${m.op}</div></div><div class="a4Grid" style="margin-top:10px"><div class="a4Cell"><b>濃度</b><br><span class="purpleNum">${concentrationYiText(r)}</span></div><div class="a4Cell"><b>總活動力</b><br><span class="greenNum">${r.motility}%</span></div><div class="a4Cell"><b>前進活動力</b><br><span class="blueNum">${r.progressive}%</span></div></div><table class="a4Table"><tr><th colspan="4">配種與分裝估算</th></tr><tr><td>總精蟲數</td><td>${r.totalSpermBillion} ×10⁹</td><td>有效前進精蟲數</td><td>${r.progressiveSpermBillion} ×10⁹</td></tr><tr><td>可分裝瓶數</td><td>${(r.dilutionEstimate||calcDilutionEstimate(r)).bottles} 瓶</td><td>稀釋液量</td><td>${(r.dilutionEstimate||calcDilutionEstimate(r)).diluentVolumeML} mL</td></tr></table><table class="a4Table"><tr><th colspan="6">移動參數與品質</th></tr><tr><td>VCL</td><td>${r.vcl}</td><td>VSL</td><td>${r.vsl}</td><td>VAP</td><td>${r.vap}</td></tr><tr><td>影像品質</td><td>${r.quality}</td><td>污染風險</td><td>${r.contaminationRisk}</td><td>信心</td><td>${r.confidence}</td></tr></table><table class="a4Table"><tr><th colspan="4">可信度與校正</th></tr><tr><td>可信度評分</td><td>${qualityScoreFromResult(r)} / 100</td><td>可信度燈號</td><td>${trustGradeFromResult(r).label}</td></tr></table><table class="a4Table"><tr><th colspan="4">倍率與濃度校正</th></tr><tr><td>精蟲影像大小</td><td>${r.spermSizePx||'-'} px</td><td>倍率推定</td><td>${r.magnificationEstimate||'未估算'}</td></tr><tr><td>影像原始估算</td><td>${round((r.rawConcentrationMillionML||0)/100,2)} 億/ml</td><td>校正後真實濃度</td><td>${round((r.concentrationMillionML||0)/100,2)} 億/ml</td></tr><tr><td>稀釋倍數</td><td>${r.dilutionFactor||1}x</td><td>場內校正係數</td><td>${r.fieldCalibrationFactor||1}x</td></tr><tr><td>倍率狀態</td><td>${r.magnificationStatus||'-'}</td><td>活力校正係數</td><td>${r.motilityScale||1}x</td></tr></table><div class="notice" style="margin-top:10px"><b>判讀建議：</b>${rec(r)} ${m.note?'<br><b>備註：</b>'+m.note:''}</div><div class="a4Grid"><div class="sig">操作人員簽名</div><div class="sig">主管覆核</div><div class="sig">獸醫 / 技術顧問</div></div></div>`}function buildReport(r){return `<div class="report"><div class="reportCore"><div class="coreCard"><b>濃度估算</b><div class="value purpleNum">${concentrationYiText(r)}</div><p class="muted">單位：億/ml</p></div><div class="coreCard"><b>總活動力</b><div class="value greenNum">${r.motility}%</div></div><div class="coreCard"><b>前進活動力</b><div class="value blueNum">${r.progressive}%</div></div></div><div style="margin-top:12px"><button class="btn blue" onclick="exportReport()">🧾 匯出A4報告</button><button class="btn ghost" onclick="window.print()">🖨️ 列印目前頁面</button></div></div>`}
+
+
+
+async function analyzePrecisionFile(file, label){
+  if(!file){toast('請先選擇檔案');return null;}
+  const url=URL.createObjectURL(file);
+  try{
+    if(file.type.startsWith('video/')){
+      const v=document.createElement('video');
+      v.muted=true;v.playsInline=true;v.src=url;v.preload='auto';
+      await waitVideo(v);
+      const r=await analyzeVideo(v,label||'精準檢測｜上傳影片');
+      return r;
+    }else{
+      const img=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=url;});
+      const c=document.createElement('canvas');c.width=720;c.height=260;const ctx=c.getContext('2d');ctx.drawImage(img,0,0,c.width,c.height);
+      return analyzeCanvas(c,label||'精準檢測｜上傳影像');
+    }
+  }finally{URL.revokeObjectURL(url)}
+}
+function averagePrecisionResults(list){
+  const valid=list.filter(Boolean);
+  if(!valid.length) return null;
+  const base={...valid[0]};
+  const nums=['motility','progressive','nonProgressive','immotile','concentrationMillionML','rawConcentrationMillionML','calibratedConcentrationYi','totalSpermBillion','progressiveSpermBillion','estimatedDoses','suggestedFinalVolumeML','suggestedExtenderML','vcl','vsl','vap','lin','str','vigorIndex','morphologyNormalRate','debrisRatio','confidence','spermSizePx','motilityScale'];
+  nums.forEach(k=>{base[k]=round(avg(valid.map(x=>Number(x[k]||0))), k.includes('confidence')?2:1)});
+  base.time=new Date().toLocaleString('zh-TW');
+  base.source='精準檢測｜三視野平均';
+  base.analysisMode='精準檢測｜本機三視野平均（免 API / 免金鑰）';
+  base.qualityScore=qualityScoreFromResult(base);
+  base.precisionCalibrationFactor=Number(pEl('precisionConcFactor')?.value||1);
+  base.sampledFrames=valid.reduce((a,x)=>a+Number(x.sampledFrames||0),0);
+  base.retestReasons=[...new Set(valid.flatMap(x=>x.retestReasons||[]))];
+  base.decision=(base.confidence<.52||base.qualityScore<55)?'建議重新檢測':(base.motility>=60&&base.progressive>=40&&base.concentrationMillionML>=200&&base.morphologyNormalRate>=70?'通過':'保存觀察');
+  base.cls=base.decision==='通過'?'pass':(base.decision==='建議重新檢測'?'retest':'observe');
+  attachPrecisionSyncData(base);
+  return base;
+}
+async function runPrecisionView(n){
+  const input=pEl('precisionFile'+n);
+  const file=input?.files?.[0];
+  if(!file){toast('請先選擇第 '+n+' 視野檔案');return;}
+  showProgress(true,'精準檢測第 '+n+' 視野分析中...');
+  try{
+    const r=await analyzePrecisionFile(file,'精準檢測｜第 '+n+' 視野');
+    if(!r) return;
+    r.analysisMode='精準檢測｜單視野 '+n+'（免 API / 免金鑰）';
+    r.precisionCalibrationFactor=Number(pEl('precisionConcFactor')?.value||1);
+    r.qualityScore=qualityScoreFromResult(r);
+    precisionResults[n-1]=r;
+    const box=pEl('precisionViewStatus'+n);
+    if(box) box.innerHTML=`<b>已完成：</b>活動力 ${r.motility}%｜前進 ${r.progressive}%｜濃度 ${round((r.concentrationMillionML||0)/100,2)} 億/ml｜品質 ${r.qualityScore}/100`;
+    toast('第 '+n+' 視野完成');
+    renderPrecisionSummary();
+  }catch(e){console.error(e);toast('第 '+n+' 視野分析失敗');}
+  finally{showProgress(false)}
+}
+function renderPrecisionSummary(){
+  const list=precisionResults.filter(Boolean);
+  const summary=pEl('precisionSummary');
+  if(!summary) return;
+  if(!list.length){summary.innerHTML='<div class="notice">尚未完成任何視野。</div>';return;}
+  summary.innerHTML='<div class="qualityGrid">'+list.map((r,i)=>`<div class="qualityCard"><div class="label">第 ${i+1} 視野</div><div class="value">${r.qualityScore||qualityScoreFromResult(r)}/100</div><div class="muted">${trustGradeFromResult(r).label}｜活力 ${r.motility}%｜濃度 ${round((r.concentrationMillionML||0)/100,2)} 億/ml</div></div>`).join('')+'</div>';
+}
+async function runPrecisionAverage(){
+  const valid=precisionResults.filter(Boolean);
+  if(!valid.length){toast('請至少完成一個視野檢測');return;}
+  lastResult=averagePrecisionResults(valid);
+  if(!lastResult){toast('無法產生平均結果');return;}
+  renderResult(lastResult);
+  toast('精準檢測平均結果已完成');
+}
+function renderPrecision(){
+  $('precision').innerHTML=`<div class="grid two"><div class="card"><h3>🎯 精準檢測｜一鍵校正＋可信度＋欄位說明版</h3>
+  <div class="notice blue"><b>目前沒有 API 金鑰也可以使用：</b>本頁已改成「本機精準模式」，可做設備 Profile、稀釋倍數、一鍵校正係數、三視野平均與可信度燈號。只有你日後設定 API 並勾選同意時，資料才會上傳。</div>
+  ${precisionConsentHTML()}
+  <div class="calibrationBox"><h4>⭐ 一鍵校正工具</h4>
+    <div class="notice blue"><b>用途：</b>用計數板或可信標準值校正系統濃度。例：計數板 2.5 億/ml，系統算 0.25 億/ml，校正係數就是 10x。</div>
+    <div class="grid cards3">
+      <div class="field"><label>計數板/標準真實濃度 億/ml</label><input id="knownTrueConcYi" type="number" step="0.01" placeholder="例如 2.5"><span class="help">填入計數板、CASA 或可信標準方法量到的真實濃度。單位是「億/ml」，例：2.5 代表 2.5億/ml。</span></div>
+      <div class="field"><label>系統目前算出的濃度 億/ml</label><input id="systemMeasuredConcYi" type="number" step="0.01" placeholder="可手動輸入或帶入結果"><span class="help">填入同一份樣本用本系統算出的濃度。可按右側「帶入目前檢測濃度」。</span></div>
+      <div class="field"><label>&nbsp;</label><button class="btn blue full" id="fillMeasuredBtn">帶入目前檢測濃度</button></div>
+    </div>
+    <button class="btn primary" id="calcCalibrationBtn">一鍵計算並套用校正係數</button>
+    <div id="calibrationCalcResult"></div>
+  </div>
+  <div class="precisionPanel"><h4>設備與濃度校正</h4>
+    <div class="grid cards3">
+      <div class="field"><label>總精液量 mL</label><input id="volume" type="number" value="300"><span class="help">本次採精的原液總量，用於估算瓶數與稀釋液量。例：300 mL。</span></div>
+      <div class="field"><label>顯微鏡倍率</label><select id="precisionMagnification"><option>400x</option><option>600x</option><option>1000x</option></select><span class="help">選擇拍攝時顯微鏡大約倍率。建議以 400x 作為日常標準視野；倍率太高/太低都會降低可信度。</span></div>
+      <div class="field"><label>腔室高度 μm</label><input id="precisionChamberDepth" type="number" value="10"><span class="help">若使用計數片/腔室，填入腔室高度。一般常見可先填 10 μm；不確定時保留預設值。</span></div>
+      <div class="field"><label>稀釋倍數</label><select id="dilutionFactor"><option value="1">未稀釋 1x</option><option value="5">1:5</option><option value="10" selected>1:10</option><option value="20">1:20</option><option value="50">1:50</option></select><span class="help">檢測前如果有稀釋，必須選正確倍數，否則濃度會差很多。例：1份精液+9份稀釋液＝1:10。</span></div>
+      <div class="field"><label>場內校正係數</label><input id="fieldCalibrationFactor" type="number" step="0.1" value="1"><span class="help">用一鍵校正算出的係數。公式：真實濃度 ÷ 系統濃度。建立後同一設備與拍攝方式建議固定使用。</span></div>
+      <div class="field"><label>精準模式校正係數</label><input id="precisionConcFactor" type="number" step="0.1" value="1"><span class="help">精準檢測三視野平均專用的追加校正。一般使用可先填 1；有做設備驗證後再調整。</span></div>
+      <div class="field"><label>濃度使用方式</label><select id="concentrationMode"><option value="true" selected>校正後真實濃度</option><option value="raw">影像原始估算</option><option value="manual">人工輸入濃度</option></select><span class="help">建議選「校正後真實濃度」。若要比對模型原始值才選「影像原始估算」；已有計數板數據可選人工輸入。</span></div>
+      <div class="field"><label>人工濃度 億/ml</label><input id="manualConcentrationYi" type="number" step="0.01" placeholder="例如 2.0"><span class="help">只有「濃度使用方式」選人工輸入時才使用。例：2.0 代表 2億/ml。</span></div>
+      <div class="field"><label>每視野秒數</label><input id="precisionSeconds" type="number" value="12"><span class="help">每個視野擷取分析的秒數。建議 12 秒；太短容易不穩，太長檔案較大。</span></div>
+      <div class="field"><label>FPS</label><input id="precisionFps" type="number" value="5"><span class="help">每秒擷取幾張影格分析。建議 5；較高會比較慢但資料較多。</span></div>
+    </div>
+  </div>
+  <div class="precisionGrid">
+    ${[1,2,3].map(n=>`<div class="precisionStep ${precisionResults[n-1]?'done':''}"><h4>第 ${n} 視野</h4><input id="precisionFile${n}" type="file" accept="image/*,video/*"><div class="resultHelp">請選不同位置/不同視野的影片或照片，避免三次都拍同一區。三視野平均會比單一視野穩定。</div><button class="btn primary" id="precisionRun${n}" style="margin-top:8px">分析第 ${n} 視野</button><div id="precisionViewStatus${n}" class="muted" style="margin-top:8px">${precisionResults[n-1]?'已完成':'尚未檢測'}</div></div>`).join('')}
+  </div>
+  <div id="progressWrap" class="notice blue" style="display:none"><b id="progressText">檢測中...</b></div>
+  <div id="dilutionEstimateBox" class="dilutionPanel"></div><div id="magnificationBox" class="magGrid"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button id="precisionAverageBtn" class="btn blue">產生三視野平均結果</button><button id="precisionClearBtn" class="btn ghost">清除三視野</button><button id="precisionSaveBtn" class="btn ghost">保存結果</button></div>
+  <h3>三視野摘要</h3><div id="precisionSummary"></div>
+  </div><div class="card"><h3>精準檢測結果</h3><div id="precisionBadge" class="resultBadge observe">尚未檢測</div><div id="precisionQualityBox"></div><div id="precisionResultBox" class="timeline"></div><div id="precisionReportBox"></div><div id="precisionResultExplain"></div></div></div>`;
+  bindPrecisionConsentButtons();
+  applySavedCalibrationToInputs();
+  bind('calcCalibrationBtn',calculateOneClickCalibration);
+  bind('fillMeasuredBtn',fillSystemMeasuredFromLastResult);
+  [1,2,3].forEach(n=>bind('precisionRun'+n,()=>runPrecisionView(n)));
+  bind('precisionAverageBtn',runPrecisionAverage);
+  bind('precisionClearBtn',()=>{precisionResults=[];lastResult=null;toast('已清除三視野資料');renderPrecision();});
+  bind('precisionSaveBtn',()=>saveResult(true));
+  ['volume','concentrationMode','manualConcentrationYi','dilutionFactor','fieldCalibrationFactor','precisionConcFactor','knownTrueConcYi','systemMeasuredConcYi'].forEach(id=>{const el=pEl(id);if(el){el.addEventListener('input',()=>renderDilutionEstimate(lastResult));el.addEventListener('change',()=>renderDilutionEstimate(lastResult));}});
+  renderDilutionEstimate(lastResult);
+  renderPrecisionSummary();
+  if(lastResult && lastResult.syncScope==='precision') renderResult(lastResult);
+}
+
+function precisionConsentOK(){
+  return localStorage.getItem(scopedKey('precision_consent')) === 'yes';
+}
+function setPrecisionConsent(v){
+  localStorage.setItem(scopedKey('precision_consent'), v ? 'yes' : 'no');
+  // 精準檢測同意後，也同步更新雲端設定內的 consent，避免已有後端設定但未開啟同意。
+  if(v) localStorage.setItem(scopedKey('sync_consent'), 'yes');
+}
+function precisionConsentHTML(){
+  const ok = precisionConsentOK();
+  return `<div class="consentPanel ${ok?'ok':''}">
+    <h4>${ok?'✅ 已同意精準檢測資料上傳':'⚠️ 精準檢測精準檢測資料上傳同意書'}</h4>
+    <div>精準檢測是為了改善 BoarSemem 模型準確性，因此會將檢測結果與必要資料加入待同步佇列，供系統管理者做分析與模型校正。</div>
+    <div class="consentList">
+      <div class="consentItem"><span class="check">1.</span><span>上傳精準檢測結果：濃度（億/ml）、活動力、前進活動力、型態正常率、瓶數、稀釋液量。</span></div>
+      <div class="consentItem"><span class="check">2.</span><span>上傳設備 Profile：顯微鏡倍率、取樣片/腔室高度、濃度校正係數、每視野秒數與 FPS。</span></div>
+      <div class="consentItem"><span class="check">3.</span><span>上傳三視野摘要：每個視野的影像品質、活動力、濃度、信心與重測原因。</span></div>
+      <div class="consentItem"><span class="check">4.</span><span>若使用者另外選擇精蟲影片檔，該影片會上傳到後端作模型校正資料。</span></div>
+    </div>
+    <label style="display:flex;gap:10px;align-items:flex-start;font-weight:950;margin-top:10px">
+      <input id="precisionConsentCheck" type="checkbox" ${ok?'checked':''} style="margin-top:4px">
+      <span>我同意上傳精準檢測資料供 BoarSemem 分析與模型校正使用。</span>
+    </label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn primary" id="savePrecisionConsentBtn">${ok?'更新同意狀態':'確認同意'}</button>
+      <button class="btn ghost" id="clearPrecisionConsentBtn">取消同意</button>
+    </div>
+  </div>`;
+}
+function bindPrecisionConsentButtons(){
+  bind('savePrecisionConsentBtn',()=>{
+    const checked = !!$('precisionConsentCheck')?.checked;
+    setPrecisionConsent(checked);
+    toast(checked?'已同意精準檢測資料上傳。':'尚未勾選同意。');
+    if($('precision')?.classList.contains('active')) renderPrecision();
+  });
+  bind('clearPrecisionConsentBtn',()=>{
+    setPrecisionConsent(false);
+    toast('已取消精準檢測精準檢測資料上傳同意。');
+    if($('precision')?.classList.contains('active')) renderPrecision();
+  });
+}
+function currentPrecisionProfile(){
+  return {
+    magnification: pEl('precisionMagnification')?.value || '',
+    chamberDepthUm: Number(pEl('precisionChamberDepth')?.value || 0),
+    concentrationFactor: Number(pEl('precisionConcFactor')?.value || 1),
+    secondsPerView: Number(pEl('precisionSeconds')?.value || 12),
+    fps: Number(pEl('precisionFps')?.value || 5),
+    totalSemenVolumeML: Number(activeEl('volume')?.value || 300),
+    testMode: 'precision',
+    consentAt: new Date().toISOString()
+  };
+}
+function attachPrecisionSyncData(result){
+  if(!result) return result;
+  result.syncScope = 'precision';
+  result.syncAllowed = precisionConsentOK();
+  result.uploadConsent = precisionConsentOK() ? 'yes' : 'no';
+  result.deviceProfile = currentPrecisionProfile();
+  result.threeViewResults = precisionResults.filter(Boolean).map((x,idx)=>({
+    view: idx+1,
+    time: x.time,
+    source: x.source,
+    motility: x.motility,
+    progressive: x.progressive,
+    concentrationMillionML: x.concentrationMillionML,
+    morphologyNormalRate: x.morphologyNormalRate,
+    quality: x.quality,
+    confidence: x.confidence,
+    qualityScore: x.qualityScore || qualityScoreFromResult(x),
+    retestReasons: x.retestReasons || [],
+    sampledFrames: x.sampledFrames || 0
+  }));
+  return result;
+}
+
+function cloudConfig(){
+  return {
+    apiBase: localStorage.getItem(scopedKey('api_base')) || '',
+    apiKey: localStorage.getItem(scopedKey('api_key')) || '',
+    farmCode: localStorage.getItem(scopedKey('farm_code')) || '',
+    userCode: localStorage.getItem(scopedKey('user_code')) || '',
+    consent: localStorage.getItem(scopedKey('sync_consent')) === 'yes'
+  };
+}
+function setCloudConfig(cfg){
+  localStorage.setItem(scopedKey('api_base'), cfg.apiBase || '');
+  localStorage.setItem(scopedKey('api_key'), cfg.apiKey || '');
+  localStorage.setItem(scopedKey('farm_code'), cfg.farmCode || '');
+  localStorage.setItem(scopedKey('user_code'), cfg.userCode || '');
+  localStorage.setItem(scopedKey('sync_consent'), cfg.consent ? 'yes' : 'no');
+}
+function pendingSync(){return safeJSON(localStorage.getItem(scopedKey('pending_sync')),[])}
+function setPendingSync(v){localStorage.setItem(scopedKey('pending_sync'),JSON.stringify(v))}
+function syncedCount(){return Number(localStorage.getItem(scopedKey('synced_count'))||0)}
+function addPendingSync(result){
+  const cfg=cloudConfig();
+  // PKG61：簡易檢測永遠不加入雲端待同步；只有精準檢測且已取得同意才加入。
+  if(!result || result.syncScope !== 'precision' || result.syncAllowed !== true || !precisionConsentOK()) return;
+  if(!cfg.consent) return;
+  const payload={
+    localId:'local_'+Date.now()+'_'+Math.random().toString(16).slice(2),
+    createdAt:new Date().toISOString(),
+    farmCode:cfg.farmCode,
+    userCode:cfg.userCode,
+    role:ROLE,
+    syncScope:'precision',
+    consent:'precision_model_calibration',
+    record:result,
+    reportMeta: typeof meta==='function' ? meta() : {},
+    deviceProfile: result.deviceProfile || {},
+    threeViewResults: result.threeViewResults || [],
+    modelVersion: MODEL.version,
+    uploadStatus:'pending'
+  };
+  setPendingSync([payload,...pendingSync()]);
+}
+async function syncOne(item){
+  const cfg=cloudConfig();
+  if(!cfg.apiBase || !cfg.apiKey) throw new Error('尚未設定 API 網址或金鑰');
+  const res=await fetch(cfg.apiBase.replace(/\/$/,'')+'/api/client/records',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','X-BoarSemem-Key':cfg.apiKey},
+    body:JSON.stringify(item)
+  });
+  if(!res.ok) throw new Error('HTTP '+res.status);
+  return await res.json();
+}
+async function syncPending(){
+  const list=pendingSync();
+  if(!list.length){toast('沒有待同步資料。');return;}
+  let ok=0, fail=[];
+  for(const item of list){
+    try{await syncOne(item); ok++;}
+    catch(e){item.lastError=String(e.message||e); fail.push(item);}
+  }
+  setPendingSync(fail);
+  localStorage.setItem(scopedKey('synced_count'), String(syncedCount()+ok));
+  toast(`同步完成：成功 ${ok} 筆，待處理 ${fail.length} 筆。`);
+  if($('cloudSync')?.classList.contains('active')) renderCloudSync();
+}
+async function uploadVideoFile(){
+  const file=$('cloudVideoFile')?.files?.[0];
+  const cfg=cloudConfig();
+  if(!file){toast('請先選擇影片檔。');return;}
+  if(!cfg.apiBase || !cfg.apiKey){toast('請先設定 API 網址與金鑰。');return;}
+  if(!cfg.consent){toast('請先勾選同意上傳資料。');return;}
+  const fd=new FormData();
+  fd.append('file',file);
+  fd.append('farmCode',cfg.farmCode);
+  fd.append('userCode',cfg.userCode);
+  fd.append('meta',JSON.stringify({uploadedAt:new Date().toISOString(),lastResult:lastResult||null}));
+  const res=await fetch(cfg.apiBase.replace(/\/$/,'')+'/api/client/videos',{method:'POST',headers:{'X-BoarSemem-Key':cfg.apiKey},body:fd});
+  if(!res.ok){toast('影片上傳失敗：HTTP '+res.status);return;}
+  toast('影片已上傳至後端。');
+}
+function renderCloudSync(){
+  const cfg=cloudConfig();
+  const pending=pendingSync();
+  $('cloudSync').innerHTML=`<div class="grid two"><div class="card"><h3>☁️ 雲端同步設定</h3>
+    <div class="notice warn"><b>資料授權：</b>勾選同意後，只有「精準檢測」資料會上傳；簡易檢測永遠只存在本機，不會加入雲端同步。上傳資料用於 BoarSemem 模型校正與準確性提升。朋友端只能看自己的資料；完整資料只能由系統管理者在後台查看。</div>
+    <div class="field"><label>後端 API 網址</label><input id="cloudApiBase" value="${cfg.apiBase}" placeholder="例如：https://your-boarsemem-api.up.railway.app"></div>
+    <div class="field"><label>使用者同步金鑰</label><input id="cloudApiKey" value="${cfg.apiKey}" placeholder="由你提供給朋友的金鑰"></div>
+    <div class="grid cards3"><div class="field"><label>牧場代號</label><input id="cloudFarmCode" value="${cfg.farmCode}" placeholder="FARM-A"></div><div class="field"><label>使用者代號</label><input id="cloudUserCode" value="${cfg.userCode}" placeholder="USER-01"></div><div class="field"><label>資料同意</label><select id="cloudConsent"><option value="no" ${cfg.consent?'':'selected'}>不同意上傳</option><option value="yes" ${cfg.consent?'selected':''}>同意上傳供模型校正</option></select></div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn primary" id="saveCloudCfgBtn">保存同步設定</button><button class="btn blue" id="syncNowBtn">立即同步待上傳資料</button></div>
+    <div class="field"><label>手動上傳精蟲影片</label><input id="cloudVideoFile" type="file" accept="video/*"></div><button class="btn ghost" id="uploadVideoBtn">上傳影片給後端</button>
+  </div><div class="card"><h3>同步狀態</h3><div class="cloudGrid">
+    <div class="cloudCard"><div class="label">待同步資料</div><div class="value">${pending.length}</div></div>
+    <div class="cloudCard"><div class="label">已同步計數</div><div class="value">${syncedCount()}</div></div>
+    <div class="cloudCard"><div class="label">資料同意</div><div class="value">${cfg.consent?'已同意':'未同意'}</div></div>
+  </div><div class="notice" style="margin-top:12px">離線時可先做精準檢測，已同意的精準檢測資料會進入本機待同步佇列；簡易檢測資料不會上傳。</div>
+  <h3 style="margin-top:16px">待同步清單</h3>${pending.map(x=>`<div class="moduleRow"><div><b>${x.record?.time||x.createdAt}</b><div class="muted">${x.record?.source||''}｜${x.record?.decision||''}${x.lastError?'｜錯誤：'+x.lastError:''}</div></div><span class="syncBadge wait">待同步</span></div>`).join('')||'<div class="notice">目前沒有待同步資料。</div>'}</div></div>`;
+  bind('saveCloudCfgBtn',()=>{setCloudConfig({apiBase:$('cloudApiBase').value.trim(),apiKey:$('cloudApiKey').value.trim(),farmCode:$('cloudFarmCode').value.trim(),userCode:$('cloudUserCode').value.trim(),consent:$('cloudConsent').value==='yes'});toast('雲端同步設定已保存。');renderCloudSync();});
+  bind('syncNowBtn',syncPending);
+  bind('uploadVideoBtn',uploadVideoFile);
+}
+async function fetchAdminRecords(){
+  const cfg=cloudConfig();
+  if(!cfg.apiBase || !cfg.apiKey){toast('請先在雲端同步頁設定 API 與管理金鑰。');return;}
+  const res=await fetch(cfg.apiBase.replace(/\/$/,'')+'/api/admin/records',{headers:{'X-BoarSemem-Key':cfg.apiKey}});
+  if(!res.ok){toast('讀取後台資料失敗：HTTP '+res.status);return;}
+  const data=await res.json();
+  $('cloudAdminList').innerHTML=(data.items||[]).map(x=>`<div class="moduleRow"><div><b>${x.created_at||''}｜${x.farm_code||''}</b><div class="muted">${x.source||''}｜${x.decision||''}｜濃度 '+round((Number(x.concentration_million_ml)||0)/100,2)+' 億/ml'｜活動力 ${x.motility||''}</div></div><span class="pill blue">#${x.id}</span></div>`).join('')||'<div class="notice">目前沒有後端資料。</div>';
+}
+function renderCloudAdmin(){
+  $('cloudAdmin').innerHTML=`<div class="grid two"><div class="card"><h3>🔐 雲端管理後台入口</h3><div class="notice warn"><b>權限說明：</b>此頁應只給系統管理者使用。朋友端帳號不應持有管理金鑰。正式部署時請使用不同的 USER_API_KEY 與 ADMIN_API_KEY。</div><div class="cloudGrid"><div class="cloudCard"><div class="label">本機待同步</div><div class="value">${pendingSync().length}</div></div><div class="cloudCard"><div class="label">本機已同步</div><div class="value">${syncedCount()}</div></div><div class="cloudCard"><div class="label">目前角色</div><div class="value">${ROLE}</div></div></div><button class="btn primary" id="fetchAdminRecordsBtn" style="margin-top:12px">讀取後端全部檢測資料</button></div><div class="card"><h3>後端資料清單</h3><div id="cloudAdminList"><div class="notice">按左側按鈕讀取後端資料。</div></div></div></div>`;
+  bind('fetchAdminRecordsBtn',fetchAdminRecords);
+}
+
+function saveResult(show=true){if(!lastResult){if(show)toast('尚無檢測結果');return}setRecords([lastResult,...records()]);addPendingSync(lastResult);if(show){toast(lastResult.syncScope==='precision'&&lastResult.syncAllowed?'已保存，精準檢測資料已加入待同步佇列':'已保存於本機；簡易檢測不會上傳')}}function renderRecords(){const a=records();$('records').innerHTML=`<div class="card"><h3>檢測紀錄</h3><div class="tableWrap"><table><thead><tr><th>時間</th><th>來源</th><th>判定</th><th>總活動力</th><th>前進活動力</th><th>濃度</th><th>劑量</th><th>同步規則</th></tr></thead><tbody>${a.map(r=>`<tr><td>${r.time}</td><td>${r.source}</td><td>${r.decision}</td><td>${r.motility}%</td><td>${r.progressive}%</td><td>${round((r.concentrationMillionML||0)/100,2)} 億/ml</td><td>${r.estimatedDoses}</td><td>${r.syncScope==='precision'?(r.syncAllowed?'精準｜同意上傳':'精準｜未同意'):'簡易｜本機不傳'}</td></tr>`).join('')||'<tr><td colspan="8">尚無紀錄</td></tr>'}</tbody></table></div></div>`}function renderGuide(){$('guide').innerHTML=`<div class="card"><h3>操作說明</h3>${rows([['開啟相機','手機對準電子顯微鏡螢幕','1'],['12秒即時檢測','保持畫面穩定直到完成','2'],['查看結果','看濃度（億/ml）、總活動力、前進活動力與重測原因','3'],['匯出報告','列印或另存 A4 PDF','4']])}</div>`}function renderFeedback(){$('feedback').innerHTML=`<div class="grid two"><div class="card"><h3>新增回報</h3><div class="field"><label>異常類型</label><input id="fbType" value="操作問題"></div><div class="field"><label>描述</label><textarea id="fbText"></textarea></div><button id="saveFb" class="btn primary">送出</button></div><div class="card"><h3>回報紀錄</h3><div id="fbList"></div></div></div>`;bind('saveFb',()=>{const a=feedbacks();a.unshift({time:new Date().toLocaleString('zh-TW'),type:$('fbType').value,txt:$('fbText').value});setFeedbacks(a);renderFeedback()});$('fbList').innerHTML=feedbacks().map(x=>`<div class="notice"><b>${x.type}</b><br>${x.txt}<br><span class="muted">${x.time}</span></div>`).join('')||'<div class="notice">尚無回報</div>'}function renderBackup(){$('backup').innerHTML=`<div class="card"><h3>資料備份</h3><div class="notice">資料存在目前瀏覽器本機，請定期備份。</div><button id="exportBtn" class="btn primary">匯出備份</button><label class="btn ghost">匯入備份<input id="importInput" type="file" accept="application/json" style="display:none"></label></div>`;bind('exportBtn',exportBackup);$('importInput').onchange=importBackup}function renderAdmin(){$('admin').innerHTML=`<div class="grid cards3"><div class="card stat"><div class="label">檢測紀錄</div><div class="num blueNum">${records().length}</div></div><div class="card stat"><div class="label">異常回報</div><div class="num purpleNum">${feedbacks().length}</div></div><div class="card stat"><div class="label">狀態</div><div class="num greenNum">正常</div></div></div>`}
+function exportBackup(){download('semen_backup_pkg64.json','application/json',JSON.stringify({version:'PKG64',records:records(),feedbacks:feedbacks()},null,2));toast('已匯出備份')}function importBackup(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(o.records)setRecords(o.records);if(o.feedbacks)setFeedbacks(o.feedbacks);toast('匯入完成');renderAll()}catch(err){toast('格式錯誤')}};r.readAsText(f)}function exportReport(){
+  if(!lastResult){toast('尚無報告');return}
+  const w=window.open('','_blank');
+  if(!w){toast('請允許彈出視窗');return}
+  const styleText=(document.querySelector('style')?.innerHTML||'').replace(/<\/style/gi,'<\\/style');
+  w.document.open();
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>BoarSemem公豬精液檢測系統｜一鍵校正與欄位說明版</title><style>body{font-family:Microsoft JhengHei,Arial;padding:20px}${styleText}</style></head><body>${buildA4(lastResult)}<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+  w.document.close();
+}
+function download(name,type,content){const b=new Blob([content],{type});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}function avg(a){return a.length?a.reduce((x,y)=>x+y,0)/a.length:0}function clamp(x,a,b){return Math.max(a,Math.min(b,x))}function round(n,d=1){return Number.isFinite(n)?Math.round(n*Math.pow(10,d))/Math.pow(10,d):0}
+function renderAll(){if($('app').style.display==='none')return;renderHome();if($('detect').classList.contains('active'))renderDetect();if($('precision').classList.contains('active'))renderPrecision();if($('records').classList.contains('active'))renderRecords();if($('guide').classList.contains('active'))renderGuide();if($('feedback').classList.contains('active'))renderFeedback();if($('backup').classList.contains('active'))renderBackup();if($('cloudSync').classList.contains('active'))renderCloudSync();if($('cloudAdmin').classList.contains('active'))renderCloudAdmin();if($('admin').classList.contains('active'))renderAdmin()}function init(){bind('roleUserBtn',()=>setRole('user'));bind('roleAdminBtn',()=>setRole('admin'));bind('globalBrandHeader',goBrandHome);bind('loginBtn',login);bind('createAccountBtn',createAccount);bind('forgotPasswordBtn',resetPassword);bind('guestLoginBtn',guestLogin);bind('emergencyLoginBtn',emergencyLogin);bind('logoutBtn',logout);bind('homeBtn',()=>showPage('home'));bind('backupTopBtn',exportBackup);bind('exportReportTopBtn',exportReport);window.PKG61_TEST={login,setRole,showPage};try{if('serviceWorker'in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));caches&&caches.keys&&caches.keys().then(keys=>keys.forEach(k=>caches.delete(k)))}}catch(e){}}
+document.addEventListener('DOMContentLoaded',init);window.onerror=(m,s,l,c,e)=>{console.error('PKG61 error',m,s,l,c,e);return false};
+</script></body></html>
